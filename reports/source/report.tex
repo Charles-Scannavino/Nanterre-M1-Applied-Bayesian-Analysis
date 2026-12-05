@@ -1,0 +1,4925 @@
+
+
+
+
+
+
+\documentclass[a4paper, french, 16pt]{article}
+
+\setlength{\textwidth}{15 cm}
+\setlength{\textheight}{23 cm}
+
+\title{
+\Large{
+ Cours ``{\sc Master 1 - Projet CMI}"\\
+Enseignant  Monsieur {\sc Olivier COURONNE}\\
+---------------------\\
+	\BLUE{\sc  Prévisions par Méthodes}\\
+		\BLUE{de}\\
+	\BLUE{\sc  Classifications Automatiques Supervisées}\\
+---------------------\\
+		{\sc Thématiques}\\	
+			\BLUE{\sc I - Méthodologies de classification}\\		
+						\BLUE{\sc II - Tests sur cursus éducatif}\\
+			\BLUE{\sc III - Tests sur les prix moyens d'habitations}\\
+			---------------------\\
+		\GREEN{\sc ANNEXES METHODOLOGIQUES}\\	
+		---------------------\\
+	}}
+\author{\Large {Charles SCANNAVINO}}
+\date{\today}
+
+\usepackage{ulem}
+
+\usepackage{imakeidx}
+
+\makeindex[name=Themes, title=Index des Thèmes, columns=3]
+
+\makeindex[name=Concepts, title=Index des Concepts, columns=3]
+
+\makeindex[name=Auteurs, title=Index des Auteurs, columns=3]
+
+%\usepackage{ulem}
+
+\newcommand{\esp}{\hskip 20 pt}
+
+%\usepackage{tikz}
+\usepackage{latexsym}
+\usepackage{amssymb}
+%\makeindex
+\renewcommand{\baselinestretch}{1.5}
+\usepackage{multirow}
+\usepackage{chngpage}
+
+\usepackage{graphicx}
+\usepackage{epstopdf}
+%\includegraphics[options]
+%\usepackage[francais]{babel}
+\usepackage[french]{babel}
+%\selectlanguage{french}
+%\usepackage{french}
+
+
+%\usepackage{index}
+%\usepackage{imakeidx}
+
+
+
+	% """"* pour les graphiques en TEX
+
+%\begin{center}
+%\fbox{
+	%\begin{picture}(440,150)
+	% on va de 0 à 440 horizontalement  (vers la droite)
+	% on va de 0 à 150 verticalement (vers le haut)
+	
+	%\put(40,130){\shortstack{$V_3 \ni f_3$}}
+	%\put(90,130){\vector(1,0){50}}
+	%\put(90,130){\line(1, -1){53}}
+	
+	%\end{picture}
+	%}
+%\end{center}
+
+% """"*  fin de pour les graphiques
+
+
+
+%---------------------
+%\begin{tikzpicture}
+%	[every node/.style={line width=1pt}]
+	% Le style par défaut pour les n?uds (épaisseur de ligne de 1 pt)
+	
+	% La grille de repérage
+%	\draw[help lines] (-4,-4) grid (10,4);
+	
+	% Sans coordonnée pour la position du noeud, c'est la position par défaut (0,0)
+	
+	% cas du rectangle
+	% Avec xsep et ysep le cercle est circonsrit au rectangle et a pour rayon racine carré de (xsep au carré plus ysep au carré) par Pythagore. Par exemple xsep=3 et ysep=4, donne un rayon de 5.
+	
+%	\node [draw,rectangle,inner xsep=2cm, inner ysep= 3cm,blue]  {};
+%	\node [draw,circle,inner xsep=2cm, inner ysep= 3cm,red]  {};
+	
+	% triangle
+%	\draw[line width=1pt] (0,0) -- (2,0) node [midway,below]{$xsep$}-- (2,3) node [midway,sloped,below]{$ysep$}--cycle node [midway,sloped,above] {$\sqrt{xsep^2+ysep^2 }$};
+	
+	% cas du carré
+	% Avec sep, le cercle est circonscrit au carrée et a pour rayon sep * racine de 2 (même résultat qu'avec deux valeurs identiques pour xsep et ysep, sep=xsep=ysep)
+%	\coordinate (C) at(7,0);
+%	\node [draw,rectangle,inner xsep=2cm, inner ysep= 2cm,blue] at (C) {};
+%	\node [draw,circle,inner xsep=2cm, inner ysep= 2cm,red] at (C) {};
+	
+	% triangle
+%	\draw[line width=1pt] (C) -- (9,0) node [midway,below]{$sep$}-- (9,2) node [midway,sloped,below]{$sep$}--cycle node [midway,sloped,above] {$\sqrt{2 }\times sep$};
+	
+%	\draw[line width=1pt] (4,4) -- (8,4);
+	
+%	%\draw (0,0) -- (4,0) -- (4,4) -- (0,4) -- (0,0);
+	
+%\end{tikzpicture}
+%---------------------
+\usepackage{setspace}
+\onehalfspacing
+
+\def \CU{\mathop{   \stackrel{\hbox{\it \scriptsize uniformément}}{\longrightarrow}   }   \nolimits }
+
+% Pour un graphique :
+%\esp
+
+%\begin{center}
+%	\fbox{
+	%		\begin{picture}(250,200)
+		%		\includegraphics[width=10cm]{trigo2.eps}
+		%		\end{picture}
+	%	}
+%\end{center}
+
+%\esp
+
+
+
+
+
+\usepackage{caption}
+%""""""""""""""""""*
+\usepackage{latexsym}
+%\usepackage[dvips]{graphicx}
+%\usepackage{amsmath}
+%\usepackage{indentfirst}
+%\usepackage{lmodern}
+%\usepackage[francais]{babel}
+%\usepackage{tocvsec2}
+
+%\usepackage[dvips]{color}
+%\usepackage{latexsym}
+%\usepackage{makeidx}
+%\usepackage{caption}
+
+%\makeindex{Auteurs}
+
+\newcommand{\DE}{  \displaystyle   }
+%\usepackage[dvips]{color}
+\usepackage{xcolor}
+\newcommand{\RED}{  \textcolor{red}   }
+\newcommand{\BLUE}{  \textcolor{blue}   }
+\newcommand{\GREEN}{  \textcolor{green}   }
+
+	% pour les guillemets à la française :
+\font \ltx=lasy10
+\def \Gd {\hbox{\ltx \char'050 \kern-0.13em \char'050}}
+\def \Gf  {\hbox{\ltx \char'051 \kern-0.13em \char'051}}
+
+% ------------------------
+\newcommand{\Exemple}{\underline{\bf Exemple}}
+\newcommand{\va}{\mit variable aléatoire }
+\newcommand{\vap}{\mit v.a. }
+\newcommand{\vas}{\mit variables aléatoires }
+\newcommand{\Va}{\mit vecteur aléatoire }
+\newcommand{\Vas}{\mit vecteurs aléatoires }
+\newcommand{\ps}{\mit processus stochastique }
+\newcommand{\pss}{\mit processus stochastiques }
+\newcommand{\PA}{\mit processus aléatoire }
+\newcommand{\PAs}{\mit processus aléatoires }
+\newcommand{\PAis}{\mit processus aléatoire é accroissements indépendants et stationnaires }
+\newcommand{\PAi}{\mit processus aléatoire é accroissements indépendants }
+\newcommand{\PAas}{\mit processus aléatoire é accroissements stationnaires }
+\newcommand{\vab}{\mit variable aléatoire }
+\newcommand{\vasb}{\mit variables aléatoires }
+\newcommand{\psb}{\mit processus stochastique }
+\newcommand{\pssb}{\mit processus stochastiques }
+\newcommand{\fc}{\mit fonction caractéristique }
+\newcommand{\fcs}{\mit fonctions caractéristiques }
+\newcommand{\fgm}{\mit fonction génératrice des moments }
+\newcommand{\fgms}{\mit fonctions génératrices des moments }
+\newcommand{\tcl}{\mit théoréme central-limite }
+\newcommand{\lfgn}{\mit loi faible des grands nombres }
+\newcommand{\lFgn}{\mit loi forte des grands nombres }
+\newcommand{\tp}{\mit théorie des probabilités }
+\newcommand{\tpb}{\mit théorie des probabilités }
+\newcommand{\EspC}{\mit espérance conditionnelle }
+\newcommand{\ev}{\mit espace vectoriel }
+\newcommand{\evs}{\mit espaces vectoriels }
+\newcommand{\sev}{\mit sous-espace vectoriel }
+\newcommand{\sevs}{\mit sous-espaces vectoriels }
+\newcommand{\ol}{\mit opérateur linéaire }
+\newcommand{\ols}{\mit opérateurs linéaires }
+\newcommand{\combl}{\mit combinaison linéaire }
+\newcommand{\combls}{\mit combinaisons linéaires }
+\newcommand{\ep}{\mit espace probabilisé }
+\newcommand{\epb}{\mit espace probabilisé }
+\newcommand{\eps}{\mit espaces probabilisés }
+\newcommand{\epsb}{\mit espaces probabilisés }
+\newcommand{\mpr}{\mit mesure de probabilité }
+\newcommand{\mprb}{\mit mesure de probabilité }
+\newcommand{\mprs}{\mit mesures de probabilité }
+\newcommand{\mprsb}{\mit mesures de probabilité }
+\newcommand{\EP}{\mit \big (\Omega \ec {\cal T}\ec \Proba \big ) }
+\newcommand{\EPR}{\mit \big(\reel \ec {\cal B}(\reel)\big)}
+\newcommand{\espm}{\mit espace métrique }
+\newcommand{\espms}{\mit espaces métriques }
+\newcommand{\en}{\mit espace normé }
+\newcommand{\ens}{\mit espaces normés }
+\newcommand{\ef}{\mit espace filtré }
+\newcommand{\efb}{\mit espace filtré }
+\newcommand{\efs}{\mit espaces filtrés }
+\newcommand{\evsb}{\mit espaces filtrés }
+\newcommand{\EF}{\mit \big (\Omega \ec {\cal T}\ec \big ({\cal T}_t \big ) \ec P \big ) }
+\newcommand{\pou}{\mit processus de Ornstein-Uhlenbeck }
+\newcommand{\mb}{\mit mouvement brownien }
+\newcommand{\mbb}{\mit mouvement brownien }
+\newcommand{\mbs}{\mit mouvements browniens }
+\newcommand{\mbsb}{\mit mouvements browniens }
+\newcommand{\pb}{\mit pont brownien }
+\newcommand{\mbd}{\mit mouvement brownien avec dérive }
+\newcommand{\mbg}{\mit mouvement brownien géométrique }
+\newcommand{\mbgb}{\mit mouvement brownien géométrique }
+\newcommand{\mbgs}{\mit mouvements browniens géométriques }
+\newcommand{\mbgsb}{\mit mouvements browniens géométriques }
+\newcommand{\IID}{\mit indépendants et identiquement distribués }
+\newcommand{\IIDb}{\mit indépendants et identiquement distribués }
+\newcommand{\er}{\mit événement rare }
+\newcommand{\erb}{\mit événement rare }
+\newcommand{\ers}{\mit événements rares }
+\newcommand{\ersb}{\mit événements rares }
+\newcommand{\VaR}{\mit Value-ar-Risk }
+\newcommand{\tj}{\mit théorie des jeux }
+\newcommand{\Ec}{\mit espérance conditionnelle }
+\newcommand{\ar}{\mit anticipation rationnelle }
+\newcommand{\ars}{\mit anticipations rationnelles }
+\newcommand{\memf}{\mit modèle d'efficience des marchés financiers }
+\newcommand{\emf}{\mit efficience des marchés financiers }
+\newcommand{\mac}{\mit macroéconomie }
+\newcommand{\mic}{\mit microéconomie }
+\newcommand{\BS}{\mit modéle de Black-Scholes }
+\newcommand{\BSM}{\mit modéle de Black-Scholes-Merton }
+\newcommand{\gd}{\mit grandes déviations }
+\newcommand{\GD}{\mit grandes déviations }
+\newcommand{\DM}{\mit déviations modérées }
+\newcommand{\ma}{\mit marche aléatoire }
+\newcommand{\mab}{\mit marche aléatoire }
+\newcommand{\mas}{\mit marches aléatoires }
+\newcommand{\masb}{\mit marches aléatoires}
+\newcommand{\maS}{\mit marche aléatoire simple }
+\newcommand{\maSb}{\mit marche aléatoire simple }
+\newcommand{\maSs}{\mit marches aléatoires simples }
+\newcommand{\maSsb}{\mit marches aléatoires simples }
+\newcommand{\maG}{\mit marche aléatoire géométrique }
+\newcommand{\maGb}{\mit marche aléatoire géométrique }
+\newcommand{\maGs}{\mit marches aléatoires géométriques }
+\newcommand{\maGsb}{\mit marches aléatoires géométriques }
+\newcommand{\CS}{\mit calcul stochastique }
+\newcommand{\edo}{\mit équation différentielle ordinaire }
+\newcommand{\eds}{\mit équation différentielle stochastique }
+\newcommand{\edos}{\mit équations différentielles ordinaires }
+\newcommand{\edss}{\mit équations différentielles stochastiques }
+\newcommand{\mce}{\mit modéle é correction d'erreur }
+\newcommand{\mces}{\mit modéles é correction d'erreur }
+\newcommand{\ea}{\mit expérience aléatoire }
+\newcommand{\eas}{\mit expériences aléatoires }
+\newcommand{\ssi}{\mit si et seulement si }
+\newcommand{\ssil}{\mit si et seulement s'il }
+
+%\def{\IDD}{{\mathop{   \stackrel{d}{=}   }\nolimits }
+	\newcommand{\idd}{\mit identiquement distribuées }
+	
+	\newcommand{\FC}{\mit fonction complexe }
+	\newcommand{\FCs}{\mit fonctions complexes }
+	\newcommand{\fna}{\mit fonction non-analytique }
+	\newcommand{\fnas}{\mit fonctions non-analytiques }
+	\newcommand{\fa}{\mit fonction analytique }
+	\newcommand{\fas}{\mit fonctions analytiques }
+	\newcommand{\CCR}{\mit les conditions de Cauchy-Riemann }
+	\newcommand{\SCCR}{\mit satisfait les conditions de Cauchy-Riemann }
+	
+	\newcommand{\MS}{\mit marché à terme (ferme) }
+	\newcommand{\MSs}{\mit marchés à terme (ferme) }
+	\newcommand{\MO}{\mit marché d'option }
+	\newcommand{\MOs}{\mit marchés d'options }
+	\newcommand{\MSW}{\mit marché de swap }
+	\newcommand{\MSWs}{\mit marchés de swaps }
+	
+	% ----------------------
+	
+	
+	\def \ec {\mathop{\; , \;}\nolimits }
+	
+	\setcounter{secnumdepth}{5}
+	\setcounter{tocdepth}{5}
+	
+	
+	
+	% """"* pour les graphiques en TEX
+	
+	%\begin{center}
+	%\fbox{
+		%\begin{picture}(440,150)
+		% on va de 0 à 440 horizontalement  (vers la droite)
+		% on va de 0 à 150 verticalement (vers le haut)
+		
+		%\put(40,130){\shortstack{$V_3 \ni f_3$}}
+		%\put(90,130){\vector(1,0){50}}
+		%\put(90,130){\line(1, -1){53}}
+		
+		%\end{picture}
+		%}
+	%\end{center}
+	
+	% """"*  fin de pour les graphiques MAPLE
+	
+	
+	
+	
+	
+	
+	
+	\pagestyle{headings}
+	
+	
+	
+	
+	
+	
+	
+	
+	\def \n {\mathop{{\cal N}(\mu \ec \sigma^2)}\nolimits }
+	
+	\def \moy {\mathop{moy}\nolimits }
+	
+	\def \dim {\mathop{dim}\nolimits }
+	\def \rang {\mathop{rang}\nolimits }
+	\def \range {\mathop{Range}\nolimits }
+	\def \ker {\mathop{N}\nolimits }
+	\def \noyau {\mathop{N}\nolimits }
+	
+	\newcommand{\sA}{\font \cm=cmsy10 A}
+	\newcommand{\sB}{\font \cm=cmsy10 B}
+	\newcommand{\sC}{\font \cm=cmsy10 C}
+	\newcommand{\sD}{\font \cm=cmsy10 D}
+	\newcommand{\sE}{\font \cm=cmsy10 E}
+	\newcommand{\sF}{\font \cm=cmsy10 F}
+	\newcommand{\sG}{\font \cm=cmsy10 G}
+	\newcommand{\sH}{\font \cm=cmsy10 H}
+	\newcommand{\sI}{\font \cm=cmsy10 I}
+	\newcommand{\sJ}{\font \cm=cmsy10 J}
+	\newcommand{\sK}{\font \cm=cmsy10 K}
+	\newcommand{\sL}{\font \cm=cmsy10 L}
+	\newcommand{\sM}{\font \cm=cmsy10 M}
+	\newcommand{\sN}{\font \cm=cmsy10 N}
+	\newcommand{\sO}{\font \cm=cmsy10 O}
+	\newcommand{\sP}{\font \cm=cmsy10 P}
+	\newcommand{\sQ}{\font \cm=cmsy10 Q}
+	\newcommand{\sR}{\font \cm=cmsy10 R}
+	\newcommand{\sS}{\font \cm=cmsy10 S}
+	\newcommand{\sT}{\font \cm=cmsy10 T}
+	\newcommand{\sU}{\font \cm=cmsy10 U}
+	\newcommand{\sV}{\font \cm=cmsy10 V}
+	\newcommand{\sW}{\font \cm=cmsy10 W}
+	\newcommand{\sX}{\font \cm=cmsy10 X}
+	\newcommand{\sY}{\font \cm=cmsy10 Y}
+	\newcommand{\sZ}{\font \cm=cmsy10 Z}
+	
+	\newcommand{\ssA}{\font \cm=cmtt12 A}
+	\newcommand{\ssB}{\font \cm=cmtt12 B}
+	\newcommand{\ssC}{\font \cm=cmtt12 C}
+	\newcommand{\ssD}{\font \cm=cmtt12 D}
+	\newcommand{\ssE}{\font \cm=cmtt12 E}
+	\newcommand{\ssF}{\font \cm=cmtt12 F}
+	\newcommand{\ssG}{\font \cm=cmtt12 G}
+	\newcommand{\ssH}{\font \cm=cmtt12 H}
+	\newcommand{\ssI}{\font \cm=cmtt12 I}
+	\newcommand{\ssJ}{\font \cm=cmtt12 J}
+	\newcommand{\ssK}{\font \cm=cmtt12 K}
+	\newcommand{\ssL}{\font \cm=cmtt12 L}
+	\newcommand{\ssM}{\font \cm=cmtt12 M}
+	\newcommand{\ssN}{\font \cm=cmtt12 N}
+	\newcommand{\ssO}{\font \cm=cmtt12 O}
+	\newcommand{\ssP}{\font \cm=cmtt12 P}
+	\newcommand{\ssQ}{\font \cm=cmtt12 Q}
+	\newcommand{\ssR}{\font \cm=cmtt12 R}
+	\newcommand{\ssS}{\font \cm=cmtt12 S}
+	\newcommand{\ssT}{\font \cm=cmtt12 T}
+	\newcommand{\ssU}{\font \cm=cmtt12 U}
+	\newcommand{\ssV}{\font \cm=cmtt12 V}
+	\newcommand{\ssW}{\font \cm=cmtt12 W}
+	\newcommand{\ssX}{\font \cm=cmtt12 X}
+	\newcommand{\ssY}{\font \cm=cmtt12 Y}
+	\newcommand{\ssZ}{\font \cm=cmtt12 Z}
+	
+	
+	% pour les guillemets à la française :
+	\font \ltx=lasy10
+	\def \Gd {\hbox{\ltx \char'050 \kern-0.13em \char'050}}
+	\def \Gf  {\hbox{\ltx \char'051 \kern-0.13em \char'051}$\;$}
+	\def \Gff  {\hbox{\ltx \char'051 \kern-0.13em \char'051}}
+	
+	
+	% pour un cercle dans le sens direct ou indirect
+	\font \abfnt=msam10
+	\def \sd{\hbox{\abfnt\char'011}}
+	\def \snd{\hbox{\abfnt\char'010}}
+	
+	% pour un cercle élargi dans le sens direct ou indirect
+	\font \abfnte=msam10 scaled 1250
+	\def \sde{\hbox{\abfnte\char'011}}
+	\def \snde{\hbox{\abfnte\char'010}}
+	
+		\font \bfbb=msbm10 scaled 800
+	\def \rreel{\hbox{\bfbb \char'122}}
+	\def \nnatu{\hbox{\bfbb \char'116}}
+	\def \rrela{\hbox{\bfbb \char'132}}
+	\def \rrati{\hbox{\bfbb \char'121}}
+	\def \ccompl{\hbox{\bfbb \char'103}}
+	\def \ccorps{\hbox{\bfbb \char'113}}
+	\def \ppairs{\hbox{\bfbb \char'120}}
+	
+	\font \bbfnt=msbm10 scaled 1150
+	\def \reel{\hbox{\bbfnt \char'122}}
+	\def \natu{\hbox{\bbfnt \char'116}}
+	\def \rela{\hbox{\bbfnt \char'132}}
+	\def \rati{\hbox{\bbfnt \char'121}}
+	\def \compl{\hbox{\bbfnt \char'103}}
+	\def \pairs{\hbox{\bbfnt \char'120}}
+
+	\def \corps{\hbox{\bbfnt \char'113}}
+	\def \hilbert{\hbox{\bbfnt \char'110}}
+	\def \filt{\hbox{\bbfnt \char'106}}
+	\def \tribu{\hbox{\bbfnt \char'124}}
+	\def \tribuB{\hbox{\bbfnt \char'102}}
+	\def \TB{\hbox{\bbfnt \char'102}}
+	\def \TBR{\hbox{\bbfnt \char'102}(\reel)}
+	\def \TBRn{\hbox{\bbfnt \char'102}(\reel^n)}
+	\def \parties{\hbox{\bbfnt \char'120}}
+	\def \TBT{\hbox{\bbfnt \char'124}}
+	\def \TBF{\hbox{\bbfnt \char'106}}
+	\def \BT{\hbox{\bbfnt \char'102}_{\topo}}
+	\def \famA{\hbox{\bbfnt \char'101}}
+	\def \Filt{\hbox{\bbfnt \char'106}}
+	
+	\font \bbfnu=msbm10 scaled 1400
+	\def \partition{\hbox{\bbfnu \char'120}}
+	\def \EC{\hbox{\bbfnu \char'105}}
+	
+	%\font \aafnt=cmcsc10
+	%\def \part{\hbox{\aafnt \char'120}}
+	
+	\def \topo{\hbox{\bbfnt \char'124}}
+	\def \ferm{\hbox{\bbfnt \char'106}}
+	\def \vois{\hbox{\bbfnt \char'126}}
+	
+	\def \vectV{\hbox{\bbfnt \char'126}}
+	\def \vectW{\hbox{\bbfnt \char'127}}
+	\def \vectL{\hbox{\bbfnt \char'114}}
+	
+	
+	\def \OuvU{\hbox{\bbfnt \char'125}}
+	\def \OuvV{\hbox{\bbfnt \char'126}}
+	\def \OuvW{\hbox{\bbfnt \char'127}}
+		
+	
+	% pour définir de nouveaux opérateurs:
+	
+	
+	\def \var{\mathop{\rm var} \nolimits }
+	
+	\def \cov{\mathop{\rm cov} \nolimits }
+	
+	\def \corr{\mathop{\rm corr} \nolimits }
+	
+	\def \argmax{\mathop{\rm argmax} \nolimits }
+	
+	\def \argmin{\mathop{\rm argmin} \nolimits }
+	
+	\def \ess{\mathop{\rm ess} \nolimits }
+	
+	\def \lsup{\mathop{\lim \sup} \nolimits }
+	
+	\def \linf{\mathop{\lim \inf} \nolimits }
+	
+	\def \ls{\mathop{\overline{\lim}} \nolimits }
+	
+	\def \li{\mathop{\underline{\lim}} \nolimits }
+	
+	\def \ker{\mathop{\rm Ker} \nolimits }
+	
+	\def \image{\mathop{\rm Im} \nolimits }
+	
+	\def \leb{\mathop{\rm leb} \nolimits }
+	
+	\def \det{\mathop{\rm det} \nolimits }
+	
+	\def \cLun{\mathop{   \stackrel{\mit L^1}{\longrightarrow}   }   \nolimits }
+	
+	\def \cLde{\mathop{\stackrel{\mit L^2}{\longrightarrow}}\nolimits }
+	
+	\def \dense{\mathop{   \stackrel{\mit dense}{\subset}   }   \nolimits }
+	
+	\def \pass{\mathop{   \stackrel{\mit passage}{\longrightarrow}   }   \nolimits }
+	
+	\def \VO{\mathop{ \buildrel{\circ}\over{\cal V} }   \nolimits } %pour mettre un cercle au-dessus de V
+	
+	\def \BO{\mathop{ \buildrel{\circ}\over{\cal B} }   \nolimits } %pour mettre un cercle au-dessus de B
+	
+	\def \sev{\mathop{   \stackrel{\mit sev}{\subset}   }   \nolimits }
+	
+	\def \res{\mathop{\rm R\acute es} \nolimits }
+	
+	
+	
+	\def \et {\mathop{\qquad \hbox{et}\qquad }\nolimits }
+	\def \and {\mathop{\qquad \hbox{and}\qquad }\nolimits }
+	\def \ec {\mathop{\; , \;}\nolimits }
+	\def \ecc {\mathop{\; ; \;}\nolimits }
+	\def \ac {\mathop{\quad \hbox{avec}\quad }\nolimits }
+	\def \donc {\mathop{\quad \Rightarrow \quad}\nolimits }
+	\def \soit {\mathop{\quad \Leftrightarrow \quad}\nolimits }
+	\def \ns {\mathop{{\cal N}(0\ec 1)}\nolimits }
+	\def \nss {\mathop{{\cal N}(\mu \ec \sigma^2)}\nolimits }
+	
+	
+	\def \n {\mathop{{\cal N}(\mu \ec \sigma^2)}\nolimits }
+	
+	\def \moy {\mathop{moy}\nolimits }
+	
+	\def \dim {\mathop{dim}\nolimits }
+	\def \rang {\mathop{rang}\nolimits }
+	\def \range {\mathop{Range}\nolimits }
+	\def \ker {\mathop{N}\nolimits }
+	\def \noyau {\mathop{N}\nolimits }
+	
+	%\def \Corps {\mathop{\cal K}\hbox{eel}\nolimits }
+	
+	%\def \Re {\mathop{\cal R}e\nolimits }
+	%\def \Im {\mathop{\cal I}m\nolimits }
+
+	
+	% un huit dans les deux sens
+	\def \huit{\mathop{   \stackrel{\sd}{\snd}   }   \nolimits }
+	\def \huitm{\mathop{   \stackrel{\snd}{\sd}   }   \nolimits }
+	\def \huite{\mathop{   \stackrel{\sde}{\snde}   }   \nolimits }
+	\def \huitme{\mathop{   \stackrel{\snde}{\sde}   }   \nolimits }
+	
+	\def  \cvt {\mathop{\stackrel{\mit VT}{\longrightarrow}}\nolimits }
+	\def  \cpsure {\mathop{\stackrel{\mit cps}{\longrightarrow}}\nolimits }
+	\def  \cproba {\mathop{\stackrel{\mit cp}{\longrightarrow}}\nolimits }
+	\def  \cdist{\mathop{\stackrel{\mit distr}{\longrightarrow}}\nolimits }
+	\def  \cfaible {\mathop{\stackrel{\mit W}{\longrightarrow}}\nolimits }
+	\def  \cLp {\mathop{\stackrel{\mit c L^p}{\longrightarrow}}\nolimits }
+	\def  \cmq {\mathop{\stackrel{\mit mq}{\longrightarrow}}\nolimits }
+	\def  \cEp {\mathop{\stackrel{\mit cEp}{\longrightarrow}}\nolimits }
+	\def  \cEp1 {\mathop{\stackrel{\mit cE(p+1)}{\longrightarrow}}\nolimits }
+	
+	
+	\newcommand{\dfm}{\begin{equation}  \begin{array}{ |  c   |  }  \hline \\}
+			\newcommand{\ffm}{\\ \\  \hline  \end{array}  \end{equation}}
+	
+	% la commande  \boxed{  } devrait encadrer des équations
+	% la commande \smallskip  place un petit intervalle vertical 
+	\newcommand{\dencc}{\begin{tabular}{ |  c   |  }   \hline}
+		\newcommand{\fencc}{\\   \hline   \end{tabular}}
+	
+	\newcommand{\dencl}{\begin{tabular}{ |  l   |  }   \hline}
+		\newcommand{\fencl}{\\   \hline   \end{tabular}}
+	
+	
+	\newlength{\fleche} 
+	\newcounter{FLECHE} \newcommand{\vecteur}[1] {
+		\settowidth{\fleche}{$#1$} 
+		\setcounter{FLECHE}{\fleche} 
+		\setlength{\unitlength}{1sp}
+		\stackrel { \begin{picture}(\value{FLECHE},0) 
+				\put(0,0){\vector(1,0){\value{FLECHE}}}
+		\end{picture} } {#1} 
+		\setlength{\unitlength}{1pt} }
+	
+	
+	
+	\newcommand{\card}[1] {$\overline{\overline{#1}}$}
+	
+	
+	\newcommand{\Interrogation} {$\stackrel{?}{=}$}
+	
+	\newcommand{\Nt} {$\stackrel{not\acute e}{=}$}
+	
+	\newcommand{\Laplace} {$\stackrel{\cal L}{\Longrightarrow}$}
+	
+	\newcommand{\comb}[2] { $ \left( \begin{array}{c} {#1}\\ {#2} \end{array} \right) $ }
+	
+	
+	\newcommand{\Vec}[2]
+	{$({#1}_1,\ldots,{#1}_{#2})$}
+	
+	
+	\newcommand{\fct}[1]
+	{$\stackrel{{#1}}{\longrightarrow}$}
+	
+	\newcommand{\cercle}[1]
+	{$\stackrel{{\circ}}{{#1}}$}
+	
+	
+	\newcommand{\Df}
+	{$\stackrel{Def}{=}$}
+	
+	\newcommand{\D}
+	{$\stackrel{Dist}{=}$}
+	
+	\newcommand{\eh}
+	{$\stackrel{hyp}{=}$}
+	
+	\newcommand{\Ident}
+	{$\stackrel{id}{=}$}
+	
+	
+	\newcommand{\pp}
+	{$\stackrel{\mit p.p}{=}$}
+	
+	% \newcommand{\leb}{${\mit leb}$}
+	
+	% \newcommand{\noyau}{${\mit Ker}$}
+	
+	% \newcommand{\imag}{${\mit Im}$}
+	
+	\newcommand{\iid}{\mit i.i.d. }
+	
+	\newcommand{\cl}
+	{$\stackrel{\mit L}{\longrightarrow}$}
+	
+	
+	\newcommand{\cs}
+	{$\stackrel{\mit c.s}{\longrightarrow}$}
+	
+	\newcommand{\cps}
+	{$\stackrel{\mit c.p.s}{\longrightarrow}$}
+	
+	\newcommand{\cpp}
+	{$\stackrel{\mit c.p.p}{\longrightarrow}$}
+	
+	\newcommand{\cf}
+	{$\stackrel{\mit c.f}{\longrightarrow}$}
+	
+	\newcommand{\cdis}
+	{$\stackrel{\mit c.d}{\longrightarrow}$}
+	
+	\newcommand{\cPP}
+	{$\stackrel{\mit p.p}{\longrightarrow}$}
+	
+	\newcommand{\as}
+	{$\stackrel{\mit a.s}{\longrightarrow}$}
+	
+	\newcommand{\eD}
+	{$\stackrel{\mit D}{=}$}
+	
+	\newcommand{\es}
+	{$\stackrel{\mit st}{=}$}
+	
+	\newcommand{\nes}
+	{$\stackrel{\mit st}{\neq}$}
+	
+	\newcommand{\cp}
+	{$\stackrel{\mit c.p}{\longrightarrow}$}
+	
+	\newcommand{\cP}
+	{$\stackrel{\mit P}{\longrightarrow}$}
+	
+	\newcommand{\cL}
+	{$\stackrel{\mit c.l}{\longrightarrow}$}
+	
+	\newcommand{\cD}
+	{$\stackrel{\mit D}{\longrightarrow}$}
+	
+	\newcommand{\cC}
+	{$\stackrel{\mit C}{\longrightarrow}$}
+	
+	%\newcommand{\cLp}
+	%{$\stackrel{\mit L_p}{\longrightarrow}$}
+	
+	\newcommand{\cF}
+	{$\stackrel{\mit c.f}{\longrightarrow}$}
+	
+	\newcommand{\wc}
+	{$\stackrel{\mit W}{\longrightarrow}$}
+	
+	\newcommand{\cW}
+	{$\stackrel{\mit W}{\longrightarrow}$}
+	
+	\newcommand{\cM}
+	{$\stackrel{d\mu}{\longrightarrow}$}
+	
+	%\newcommand{\cmq}
+	%{$\stackrel{\mit c.m.q}{\longrightarrow}$}
+	
+	
+	\newcommand{\PNM}{\mit processus de naissance et de mort }
+	\newcommand{\CVT}{\mit convergence en variation totale }
+	\newcommand{\CM}{\mit chaîne de Markov }
+	\newcommand{\CMs}{\mit chaînes de Markov }
+	\newcommand{\CMIA}{\mit chaîne de Markov irréductible et apériodique }
+	\newcommand{\DR}{\mit distribution réversible }
+	\newcommand{\CMR}{\mit chaîne de Markov réversible }
+	\newcommand{\CMRs}{\mit chaînes de Markov réversibles }
+	\newcommand{\CMnR}{\mit chaîne de Markov non réversible }
+	\newcommand{\CMnRs}{\mit chaînes de Markov non réversibles }
+	\newcommand{\MT}{\mit matrice de transition }
+	\newcommand{\MTs}{\mit matrices de transition }
+	\newcommand{\PL}{\mit probabilité-limite }
+	\newcommand{\PLs}{\mit probabilités-limite }
+	\newcommand{\DS}{\mit distribution stationnaire }
+	\newcommand{\DSs}{\mit distributions stationnaires }
+	\newcommand{\VA}{\mit variable aléatoire }
+	\newcommand{\VAs}{\mit variables aléatoires }
+	%\newcommand{\PA}{\mit processus aléatoire }
+	%\newcommand{\PAs}{\mit processus aléatoires }
+	\newcommand{\EMath}{\mit espérance mathématique }
+	\newcommand{\MVC}{\mit matrice de variance-covariance }
+	\newcommand{\MA}{\mit marche aléatoire }
+	\newcommand{\MAs}{\mit marches aléatoires }
+	\newcommand{\MB}{\mit mouvement brownien }
+	\newcommand{\MBs}{\mit mouvements browniens }
+	\newcommand{\MBG}{\mit mouvement brownien géométrique }
+	\newcommand{\MBGs}{\mit mouvements browniens géométriques }
+	\newcommand{\MBg}{\mit mouvement brownien généralisé }
+	\newcommand{\MBgs}{\mit mouvements browniens généralisés }
+	\newcommand{\TA}{\mit temps d'arrêt }
+	\newcommand{\TAs}{\mit temps d'arrêt }
+	\newcommand{\DP}{\mit distribution de probabilités }
+	\newcommand{\DPs}{\mit distributions de probabilités }
+	\newcommand{\dP}{\mit densité de probabilité }
+	\newcommand{\dPs}{\mit densités de probabilité }
+	\newcommand{\FR}{\mit fonction de répartition }
+	\newcommand{\FRs}{\mit fonctions de répartition }
+	\newcommand{\PARCH}{\mit processus ARCH }
+	\newcommand{\ARCH}{\mit processus Auto-Régressif Conditionnellement Hétéroscédastique }
+	\newcommand{\GARCH}{\mit processus Auto-Régressif Conditionnellement Hétéroscédastique Généralisé }
+	\newcommand{\PGARCH}{\mit processus GARCH }
+	\newcommand{\PP}{\mit processus de Poisson }
+	\newcommand{\POU}{\mit processus de Ornstein-Uhlenbeck }
+	
+	\newcommand{\cad}{\mit c'est-à-dire }
+	
+	\newcommand{\crm}
+	{$\stackrel{\mit r}{\longrightarrow}$}
+	
+	\newcommand{\dens}
+	{$\stackrel{\mit dense}{\subset}$}
+	
+	
+	\newcommand{\bcadre}
+	{\begin{minipage}{150mm} \begin{tabular}{\vert l\vert } \hline}
+			
+			\newcommand{\ecadre}
+			{\hline \end{tabular} \end{minipage} }
+	
+	
+	
+	
+	\newcommand{\biindice}[3]% 
+	{ 
+		\renewcommand{\arraystretch}{0.5} 
+		\begin{array}[t]{c}{#1}\\ 
+			{\scriptstyle #2}\\ 
+			{\scriptstyle #3} 
+		\end{array}
+		\renewcommand{\arraystretch}{1} 
+	}
+	
+	
+	\newcommand{\tendre}[2] {\biindice{\longrightarrow}{{#1}\rightarrow {#2}}{}}
+	
+	\newcommand{\tend} {\biindice{\longrightarrow}{n\rightarrow \infty}{}}
+	
+	\newcommand{\tendx} {\biindice{\longrightarrow}{dx\rightarrow 0}{}}
+
+	\newcommand{\tende} {\biindice{\longrightarrow}{d\epsilon\rightarrow 0}{}}
+
+
+	\newcommand{\tendnm} {\biindice{\longrightarrow}{n,m\rightarrow \infty}{}}
+	
+	
+	
+	\newcommand{\dessin}[3] { \begin{center} \mbox { \rule{0mm}{#2mm} \special{picture
+					#3} \rule{#1mm}{0mm} } \end{center} }
+	
+	
+	
+	
+	\newcommand{\THE}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\spadesuit$
+		\medbreak%
+		\par%
+	}
+	
+		\newcommand{\RQ}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\spadesuit$
+		\medbreak%
+		\par%
+	}
+
+	
+	\newcommand{\PROPO}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\Diamond$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\PROG}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\triangleright$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\APPR}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\bigcirc$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\CQFD}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\Box$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\DEF}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\triangle$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\EXE}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\clubsuit$
+		\medbreak%
+		\par%
+	}
+	
+	
+	\newcommand{\FINEX}{ 
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$--\hbox{(fin de l'exemple)}------$
+		%$\bullet$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\ILL}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\clubsuit$
+		\medbreak%
+		\par%
+	}
+	
+	
+	\newcommand{\APPL}{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\triangle$
+		\medbreak%
+		\par%
+	}
+	
+	
+	
+	\newcommand{\PREC}
+	{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\Box$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\ECO}
+	{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\Box$
+		\medbreak%
+		\par%
+	}
+	
+	\newcommand{\ATT}
+	{
+		%
+		\mbox{}%
+		\nolinebreak%
+		\hfill%
+		$\lhd$
+		\medbreak%
+		\par%
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\newtheorem{Rap}{\bf Rappel \\}[section]
+	\newtheorem{Def}{\bf D\'efinition \\}[section]
+	\newtheorem{Th}{\bf Th\'eor\`eme \\}[section]
+	\newtheorem{Cor}{\bf Corollaire \\}[section]
+	\newtheorem{Ex}{\bf Exemple \\}[section]
+	\newtheorem{Prop}{\bf Propri\'et\'e \\}[section]
+	\newtheorem{Propo}{\bf Proposition \\}[section]
+	\newtheorem{Appl}{\bf Application \\}[section]
+	\newtheorem{Princ}{\bf Principe \\}[section]
+	\newtheorem{Lem}{\bf Lemme \\}[section]
+	\newtheorem{Exer}{\bf Exercice \\}[section]
+	\newtheorem{Prob}{\bf Probl\`eme \\}[section]
+	\newtheorem{Prog}{\bf Programme \\}[section]
+	\newtheorem{Graph}{\bf Graphique \\}[section]
+	\newtheorem{Figure}{\bf Figure \\}[section]
+	\newtheorem{Tabl}{\bf Tableau \\}[section]
+	\newtheorem{Note}{\bf Note \\}[section]
+	\newtheorem{Rem}{\bf Remarque \\}[section]
+	\newtheorem{Prec}{\bf Pr\'ecision \\}[section]
+	\newtheorem{Preuve}{\bf Preuve \\}[section]
+	\newtheorem{Dem}{\bf Démonstration \\}[section]
+	\newtheorem{Eco}{\bf Application \'economique \\}[section]
+	\newtheorem{Att}{\bf Attention \\}[section]
+	\newtheorem{Ill}{\bf Illustration \\}[section]
+	\newtheorem{EA}{\bf Essai d'Analyse \\}[section]
+	\newtheorem{QO}{\bf Question Ouverte \\}[section]
+	\newtheorem{OM}{\bf Observation Majeure \\}[section]
+	\newtheorem{ET}{\bf Exemple-Type \\}[section]
+	
+	\newtheorem{Rq}{\bf Réquisit \\}[section]
+		
+		
+		
+		%\begin{verbatim}{Bureau
+		
+		%Desktop\CameraPapa
+		
+		%MathsPourCharles}
+	%\end{verbatim}
+	
+	
+	%\begin{figure}
+	%	\centering
+	%	\includegraphics[width=10cm]{Image_Test}
+	%	\caption[legende courte]{legende longue}
+	%	\label{fig:imagetest}
+	%\end{figure}
+	
+	%\begin{figure}
+	%	\centering
+	%	\includegraphics[width=10cm]{20190818_Tableau}
+	%	\caption[legende courte]{legende longue}
+	%	\label{fig:imagetest}
+	%\end{figure}
+	
+	
+	\usepackage{hyperref}
+
+
+	\def\NL{hfill\break}
+	%\hyphenation
+	%\pretolerance=2000
+	
+	
+	%\pagestyle{plain}
+	
+%   \fbox{    \begin{minipage}{0.8\textwidth}  {\bf ---}  \end{minipage}}
+
+%\usepackage{fancyhdr}
+%\pagestyle{fancy}
+%\fancyhf{}
+%\fancyfoot[C]{\thepage}
+%\fancyhead[C]{{\large \sc Espérance de Rémission selon certains Traitements}\\}
+
+
+%\fbox{    
+%\begin{minipage}{1\textwidth}
+%{\bf ... }.
+%\end{minipage}}
+%}
+
+
+		\begin{document}
+			
+	\maketitle
+
+\clearpage
+\esp
+
+\esp
+
+\begin{center}
+{\Large{\bf INTRODUCTION}} \\
+\RED{\bf Prévisions de résultats universitaires / Prévisions de valeurs d'habitations}\\
+\RED{\bf par les techniques de classification supervisées et le bayésien}\\
+
+\end{center}
+
+\esp
+
+
+{\sc L'Objectif de ces deux études}
+
+\esp
+
+
+(1) {\bf Dans l'étude 1} : il s'agit de donner à des gestionnaires d'une université de possibles statistiques sur les taux de réussite, de redoublement et d'abandon d'une cohorte d'étudiants : une information indispensable à la gestion des effectifs enseignants, des locaux, des dépenses de fonctionnement ...
+
+
+
+\esp
+
+(2) {\bf Dans l'étude 2} : une anticipation de la valeur d'habitations est requise à divers égards : avoir idée de l'offre et de la demande de logements dans la mesure où elles dépendent des prix au mètre carré, de la demande de prêts, ... 
+
+\esp
+
+\clearpage
+
+\tableofcontents
+
+\clearpage
+
+\section{Bibliographie}
+
+\esp
+
+\esp
+
+\begin{itemize}
+\item \BLUE{\bf {\sc Olivier Couronne}} (2024) : {\it Documents de cours et Notebook}
+
+\esp
+
+\item \BLUE{\bf {\sc Osvaldo Martin}} (2024) : {\it Bayesian Analysis with Python} - Third edition - ed. Packt. Ouvrage recommandé par l'enseignant. Le bayésien-markovien est évoqué, mais non traité.
+
+\esp
+
+\item  \BLUE{\bf {\sc Scott V. Burger}} (2018) : {\it Machine Learning avec R} - Edition First.
+
+\esp
+
+\item \BLUE{\bf {\sc François Husson}} (éd.) (2018) : {\it R pour la Statistique et la Science des Données} - éd. Presses Universitaires de Rennes.
+
+\esp
+
+\item  \BLUE{\bf {\sc Mark S. Aldenderfer et Roger K. Blashfield}} (1984) : {\it Cluster Analysis} - Sage University Paper.
+
+\esp
+
+\item  \BLUE{\bf {\sc César Perez Lopez}} (1984) : {\it Machine Learning Techniques, Apprentissage Supervisé avec R} - éd. Amazone.
+
+\esp
+
+\item  \BLUE{\bf {\sc Eric Biernat et Michel Lutz}} (2022) : {\it Data Science : Fondamentaux et Etudes de Cas} - éd. Eyrolles.
+
+\esp
+
+\item  \BLUE{\bf {\sc Louis Gacogne}} (2015) : {\it Intelligence Artificielle} - Ellipses.
+
+\esp
+
+\item  \BLUE{\bf {\sc Clément Bénard, Gérard Biau, Sébastien Da Veiga et Erwan Scornet}} (2015) : {\it SIRUS : Stable and Interpretable RUle Set for Classification} - HAL open science.
+
+\BLUE{Lien hypertexte (cliquer)  : \href{https://hal.science/hal-02190689v4/file/SIRUS.pdf}
+{Revue scientifique, présentation de SIRUS}}
+
+
+\end{itemize}
+
+
+\clearpage
+
+\section{Les difficultés et les possibilités méthodologiques }
+
+\esp
+
+\esp
+
+On mènera l'étude par les techniques de {\it classification automatique supervisée}
+
+\esp
+
+
+\fbox{    
+\begin{minipage}{0.9\textwidth}
+
+\RED{La {\bf classification automatique supervisée} est une technique d'apprentissage-machine où un modèle est entraîné à partir d'un ensemble de données - distinguées par des ``caractéristiques" - déjà ``étiquetées" en classes.\\
+On fournit au modèle ces exemples et il s'agit qu'il apprenne à associer les caractéristiques des données à ces classes.\\
+Il peut alors servir à examiner de nouvelles données non encore étiquetées.}
+\end{minipage}}
+
+\esp
+
+\subsection{Les données disponibles pour ces études}
+
+\esp
+
+\subsubsection{Les données disponibles pour l'étude 1}
+
+Les données sont fournies par l'enseignant (un jeu de données à télécharger depuis Kaggle).
+
+\paragraph{La variable-cible}\esp
+
+Elle est désignée comme ``Target"  dans le fichier.
+
+Elle ne contient que 3 valeurs possibles : ``Dropout", ``Enrolled", ``Graduate".
+
+Il faudra la ``trinariser" pour la numériser.
+
+\paragraph{Les variables-caractéristiques}
+
+\esp
+
+Elles sont au nombre de trente-six.
+
+Il faudra en retirer certaines selon leur intérêt et les inter-corrélations.
+
+
+\esp
+
+\esp
+
+\subsubsection{Les données disponibles pour l'étude 2}
+
+\esp
+
+Les données sont fournies par l'enseignant (un jeu de données à télécharger depuis Kaggle).
+
+\paragraph{La variable-cible}\esp
+
+Elle est désignée comme ``median\_house\_value"  dans le fichier.
+
+Elle est d'emblée numérisée.
+
+
+
+\paragraph{Les variables-caractéristiques}
+
+Elles sont au nombre de neuf.
+
+\clearpage
+
+
+\subsection{Méthodes de classification utilisées}
+
+\esp
+
+\subsubsection{Liste des méthodes de classification utilisées}
+
+\esp
+
+\fbox{  
+\begin{minipage}{1\textwidth}   
+	\RED{
+	\Large {\sc  Classifications Automatiques Supervisées et Prévisions}}\\
+	\\
+\\
+	{\large {\sc Méthode KNN}}\\
+	\\
+	{\large {\sc Méthode de Régression Linéaire}}\\
+	\\
+	{\large {\sc Méthode de Régression Logistique}}\\
+		\\
+	{\large {\sc Méthode du Bayésien naïf}}\\
+		\\
+	{\large {\sc Méthodes LDA et QDA}}\\
+		\\
+	{\large {\sc Méthode Random Forest}}\\
+		\\
+	{\large {\sc Méthode Réseaux de neurones }}\\
+		\\
+	{\large {\sc Algorithme génétique}}\\
+		\\
+	{\large {\sc Méthode SIRUS}} (auteur : Clément Benard - Thalès et Sorbonne-Université)\\
+\\
+	{\large {\sc Méthode du Bayésien markovien}}\\
+	\\
+Il faudra tester ensuite la qualité de leurs résultats et leur cohérence.
+\end{minipage}}
+
+
+\clearpage
+
+\subsubsection{Présentation des méthodes de classification utilisées}
+
+\esp
+
+La {\bf méthode KNN} (K-Nearest Neighbors), la {\bf régression linéaire}, la {\bf régression logistique}, le {\bf bayésien naïf }, {\bf l'analyse discriminante linéaire et quadratique }, la {\bf random forest}, le {\bf réseaux de neurones}, la {\bf méthode Sirus} et {\bf l'algorithme génétique} sont des techniques de {\sc classification automatique supervisée}.
+
+\esp
+
+$\bullet$ La méthode \RED{\bf KNN (K-Nearest Neighbors)} classe un nouvel échantillon en fonction des classes des K échantillons les plus proches dans l'espace des caractéristiques\footnote{Le nombre ``$k$" doit être choisi {\it impair} pour éviter le cas d'un nombre égal de ``Bon" et ``Mauvais" dans le problème traité.}.
+
+Elle ne nécessite pas de phase d'apprentissage explicite, mais elle utilise l'ensemble d'entraînement pour déterminer la proximité des points.
+
+\esp
+
+$\bullet$ La  \RED{\bf Régression Linéaire} croise différents jeux de variables avec la variable-cible ``survived"
+
+\esp
+
+$\bullet$ La  \RED{\bf Régression logistique} est principalement utilisée pour une classification binaire\footnote{Elle peut aussi traiter des problèmes multi-classes. Toutefois, ici nous sommes dépendants du partage binaire des demandes (Bon/Mauvais) de la base de données.}. Elle modélise la probabilité qu'un échantillon appartienne à une classe donnée en fonction des caractéristiques d'entrée.
+
+Elle produit des résultats compris entre 0 et 1, interprétables en tant que probabilités d'appartenance d'un élément à une classe, permettant ainsi de le ranger dans la classe appropriée.
+
+\esp
+
+$\bullet$ Le  \RED{\bf Bayésien naïf} repose sur le théorème de Bayes et suppose que {\it toutes les caractéristiques sont conditionnellement indépendantes} : on calcule la probabilité qu’un échantillon appartienne à une classe donnée en utilisant comme information ``a priori" \BLUE{\it les distributions de probabilité des caractéristiques}.
+
+\esp
+
+$\bullet$ L'  \RED{\bf analyse discriminante linéaire} est une méthode probabiliste qui repose sur l’hypothèse que les caractéristiques suivent des distributions gaussiennes avec des moyennes différentes pour chaque classe, mais des variances-covariances identiques.\footnote{ Elle modélise un séparateur linéaire entre les classes.}.
+
+\esp
+
+$\bullet$ L'  \RED{\bf analyse discriminante quadratique}  est une extension de LDA où les matrices de variance-covariance sont spécifiques à chaque classe, ce qui permet de modéliser des séparateurs quadratiques.\footnote{Cette méthode est plus flexible que LDA mais nécessite un plus grand nombre de données pour estimer les paramètres supplémentaires.}.
+
+\esp
+
+$\bullet$ La  méthode \RED{\bf Random Forest} (forêt aléatoire) : construction de multiples arbres de décisions construits sur un principe d'aléatoire.
+
+\esp
+
+$\bullet$ La  méthode \RED{\bf Réseaux de neurones} : adapté aux tâches complexes de classification, mettant en jeu un neurone avec une fonction d'activation sur les combinaisons linéaires d'entrées, avec transmission des sorties à d'autres neurones.
+
+\esp
+
+$\bullet$ La \RED{\bf méthode d'algorithme génétique)} est une méthode d'optimisation et d'apprentissage cherchant une solution optimale à un problème en faisant évoluer une population de solutions possibles au fil du temps...\footnote{Elle est capable d'explorer de grands espaces de recherche, ne nécessitant pas de dérivée ou de continuité}.
+
+\esp
+
+$\bullet$ La  \RED{\bf méthode SIRUS (Stable and Interpretable RUle Set)} est une méthode récente de classification basée sur des règles interprétables dérivées de modèles d’ensemble comme les forêts aléatoires..\footnote{Elle génère un ensemble de règles simples et stables, facilitant l’interprétation des résultats.}.
+
+Contrairement à des méthodes plus complexes comme les arbres décisionnels traditionnels, SIRUS offre un compromis entre performance prédictive et explicabilité.
+
+Elle donne généralement les meilleurs résultats.
+
+Toutefois, il n'existe pas de programme Python pour sa mise en oeuvre ; on se rapportera donc, par nécessité, au logiciel R.
+
+On comparera son {\it accuracy} à ceux des autres méthodes, notamment au bayésien-markovien qui devrait être aussi assez performant.
+
+\esp
+
+\esp
+
+$\bullet$ Le  \RED{\bf Bayésien-makovien} raffine le bayésien naïf en modélisant les dépendances entre variables : on suppose que les variables explicatives $X_1$, $X_2$, ... suivent une chaîne de Markov conditionnelle à la classe de la variable-cible $Y$
+$$
+P[X_1\ecc X_2\ecc ... \ecc X_n \, / \; Y=y_k] = P(X_1\; / \; Y=y_k)\; P(X_2\; / \; X_1\ecc Y=y_k)\; P(X_3\; / \; X_2\ecc Y=y_k) ...
+$$
+
+On assouplit donc la très forte hypothèse d'indépendance complète des variables du bayésien naïf en modélisant une dépendance de type markovien en chaîne entre les variables.
+
+\esp
+
+\esp
+
+
+
+
+Pour chacune des méthodes ci-dessus, un ensemble de données étiquetées (en classes définies a priori) est nécessaire pour entraîner le modèle.
+
+
+
+\clearpage
+
+\subsubsection{Etapes d'une méthode de classification}
+
+\esp
+
+\fbox{    
+\begin{minipage}{0.9\textwidth} 
+Les principales étapes d'une classification automatique supervisée :\\
+\begin{enumerate}
+\item \RED{\bf Collecte de données} : On réunit un ensemble de données étiquetées.
+\item \RED{\bf Prétraitement} : On prépare les données, par exemple en les normalisant ou en gérant les valeurs manquantes.
+\item \RED{\bf Entraînement} : On utilise les données étiquetées pour entraîner un algorithme, tel que la méthode KNN, la régression logistique, les arbres de décision ou les réseaux de neurones.
+\item \RED{\bf Validation} : On évalue la performance du modèle sur un ensemble d'autres données dont la classification est évidente  (souvent en utilisant des métriques comme la précision ou le rappel).
+\item \RED{\bf Prédiction} : Une fois le modèle validé, il peut être utilisé pour classer de nouvelles données non étiquetées.
+\end{enumerate}
+\end{minipage}}
+
+\esp
+
+\esp
+
+Ce type de classification est couramment utilisé dans des domaines tels que le tri de dossiers, la reconnaissance d'images, la détection de spam, des choix sous préférences.
+
+\esp
+
+Dans le problème traité de {\it classification automatique de dossiers de demandes de crédit}, les résultats obtenus par les deux algorithmes doivent être évalués sur la base d'indicateurs de conformité aux étiquettes disponibles dans la base de données.
+
+\esp
+
+\subsection{Bilan des analyses}\esp
+
+
+
+\subsubsection{Bilan des analyses de l'étude 1}\esp
+
+
+\fbox{    
+\begin{minipage}{1\textwidth}
+\BLUE{\bf Les tests réalisés présentent un degré de confiance satisfaisant}.\\
+\\
+\RED{\bf SIRUS, la Régression logistique et la LDA apparaissent les meilleures}.
+\end{minipage}
+}
+
+\esp
+
+\esp
+\subsubsection{Bilan des analyses de l'étude 2}\esp
+
+\fbox{    
+\begin{minipage}{1\textwidth}
+\BLUE{\bf Les tests réalisés présentent un degré de confiance satisfaisant}.\\
+\\
+\RED{\bf Les méthodes Réseaux de neurones, KNN}.
+\end{minipage}
+}
+
+\clearpage
+
+
+
+\subsection{Les données initiales dans le fichier de l'étude 1}\esp
+
+\esp
+
+Liste et définitions des colonnes de la base de données student : 
+
+1. Marital status :
+Statut marital de l'étudiant.
+
+2. Application mode :
+Mode de candidature utilisé par l'étudiant. Kaggle
+
+3. Application order :
+Ordre de la candidature de l'étudiant.
+
+4. Course :
+Cours suivi par l'étudiant.
+
+5. Daytime/evening attendance :
+Indique si l'étudiant suit des cours en journée ou en soirée.
+
+6. Previous qualification :
+Qualification académique précédente de l'étudiant.
+
+7. Previous qualification (grade) :
+Note obtenue dans la qualification académique précédente.
+
+8. Nationality :
+Nationalité de l'étudiant.
+
+9. Mother's qualification :
+Niveau de qualification académique de la mère de l'étudiant.
+
+10. Father's qualification :
+Niveau de qualification académique du père de l'étudiant.
+
+11. Mother's occupation :
+Profession de la mère de l'étudiant.
+
+12. Father's occupation :
+Profession du père de l'étudiant.
+
+13. Admission grade :
+Note d'admission de l'étudiant.
+
+14. Displaced :
+Indique si l'étudiant a été déplacé. Kaggle
+
+15. Educational special needs :
+Indique si l'étudiant a des besoins éducatifs spéciaux.
+
+16. Debtor :
+Indique si l'étudiant a des dettes envers l'institution.
+
+17. Tuition fees up to date :
+Indique si les frais de scolarité de l'étudiant sont à jour.
+
+18. Gender :
+Sexe de l'étudiant.
+
+19. Scholarship holder :
+Indique si l'étudiant est bénéficiaire d'une bourse.
+
+20. Age at enrollment :
+Âge de l'étudiant lors de l'inscription.
+
+21. International :
+Indique si l'étudiant est un étudiant international.
+
+22. Curricular units 1st sem (credited) :
+Unités curriculaires créditées au premier semestre.
+
+23. Curricular units 1st sem (enrolled) :
+Unités curriculaires inscrites au premier semestre.
+
+24. Curricular units 1st sem (evaluations) :
+Évaluations des unités curriculaires au premier semestre.
+
+25. Curricular units 1st sem (approved) :
+Unités curriculaires approuvées au premier semestre.
+
+26. Curricular units 1st sem (grade) :
+Note moyenne des unités curriculaires au premier semestre.
+
+27. Curricular units 1st sem (without evaluations) :
+Unités curriculaires sans évaluations au premier semestre.
+
+28. Curricular units 2nd sem (credited) :
+Unités curriculaires créditées au second semestre.
+
+29. Curricular units 2nd sem (enrolled) :
+Unités curriculaires inscrites au second semestre.
+
+30. Curricular units 2nd sem (evaluations) :
+Évaluations des unités curriculaires au second semestre.
+
+31. Curricular units 2nd sem (approved) :
+Unités curriculaires approuvées au second semestre.
+
+32. Curricular units 2nd sem (grade) :
+Note moyenne des unités curriculaires au second semestre.
+
+33. Curricular units 2nd sem (without evaluations) :
+Unités curriculaires sans évaluations au second semestre.
+
+34. Unemployment rate :
+Taux de chômage dans le pays ou la région de l'étudiant.
+
+35. Inflation rate :
+Taux d'inflation dans le pays ou la région de l'étudiant.
+
+36. GDP :
+Produit intérieur brut du pays ou de la région de l'étudiant.
+
+37. Target :
+Résultat académique de l'étudiant, avec les catégories possibles : "Enrolled" (inscrit), "Dropout" (abandon) et "Graduate" (diplômé).
+
+\esp
+
+\RED{\bf La variable à expliquer est ``Target"}
+
+
+
+
+\clearpage
+
+\subsection{Les données initiales dans le fichier de l'étude 2}\esp
+
+
+
+Voici la définition de chaque colonne du fichier housing.csv (issu du dataset "California Housing Prices" sur Kaggle) :
+
+- longitude : Longitude géographique de l'observation (quartier).
+
+- latitude : Latitude géographique de l'observation.
+
+- housing\_median\_age : Âge médian des habitations dans la zone (en années).
+
+- total\_rooms : Nombre total de pièces (chambres, salons, etc.) dans toutes les maisons d'un quartier.
+
+- total\_bedrooms : Nombre total de chambres à coucher dans toutes les maisons d'un quartier.
+
+- population : Population totale du quartier.
+
+- households : Nombre total de foyers/ménages dans le quartier (un foyer correspond à un logement).
+
+- median\_income : Revenu médian des ménages dans le quartier, exprimé en dizaines de milliers de dollars (ex : 3.5 = 35 000 \$).
+
+- median\_house\_value : Valeur médiane des maisons dans le quartier, exprimée en dollars. C’est généralement la variable cible dans les projets de prédiction immobilière.
+
+- ocean\_proximity : Catégorie qualitative indiquant la proximité avec l’océan. Valeurs possibles :
+
+- NEAR BAY (près d’une baie, ex: San Francisco Bay),
+
+- INLAND (à l’intérieur des terres),
+
+- NEAR OCEAN (près de l’océan),
+
+- ISLAND (sur une île),
+
+- $<$1H OCEAN (à moins d’une heure de l’océan).
+
+\esp
+
+\RED{\bf La variable à expliquer est ``median\_house\_value"}
+
+
+\clearpage
+	
+	
+
+
+
+
+
+
+\subsection{Précisions sur les méthodes de sélections de variables}\esp
+
+La sélection de variables (ou feature selection) est une étape du prétraitement des données en apprentissage automatique qui consiste à identifier et conserver les variables (ou caractéristiques) les plus pertinentes pour le modèle, et à éliminer les variables inutiles, redondantes ou bruitées.
+
+\esp
+
+\subsubsection{Objectif et Méthodes}
+
+L'objectif : améliorer les performances du modèle, réduire le surapprentissage (overfitting), accélérer l’entraînement, et faciliter l’interprétation des résultats.
+
+En effet, un trop grand nombre de variables peut
+
+	•	Complexifier le modèle inutilement,
+	
+	•	Ralentir le temps de calcul,
+	
+	•	Introduire du bruit dans les données,
+	
+En sélectionnant uniquement les variables les plus informatives, on obtient souvent un modèle plus simple et plus performant.
+
+\esp
+
+Voici une liste de méthodes usuelles de sélection de variables, mais applicables sur des données binarisées, ce qui n'est pas notre cas :
+
+	1.	{\it Méthodes filtrantes (Filter methods)} :	basées sur des critères statistiques indépendants du modèle (test du chi², ANOVA, etc.).
+	
+Exemple : supprimer les variables faiblement corrélées à la variable cible.
+	
+	2.	{\it Méthodes de sélection par wrapper (Wrapper methods)} : plus précises mais plus coûteuses en temps de calcul,
+	
+Elles estentt différentes combinaisons de variables avec un modèle spécifique.
+	
+Exemple : forward selection, backward elimination, recursive feature elimination (RFE).
+	
+
+	3.	{\it Méthodes intégrées (Embedded methods)} : la sélection est faite pendant l’entraînement du modèle.
+	
+Exemple : les arbres de décision ou Random Forest qui donnent une importance des variables, ou la régression Lasso qui peut annuler des coefficients.
+
+
+\esp
+
+Toutefois, au regard de nos données non binaires, nous avons privilégié une analyse de corrélations.
+
+\esp
+
+
+\esp
+
+\subsubsection{Les matrices de corrélation}
+
+On s'attache 
+
+(1) aux corrélations les plus élevées pour conserver les seules variables paraissant influencer la survie du patient,
+
+(2) aux corrélations entre variables, quelle qu'en soient les causes.
+
+\esp
+
+\subsubsection{L'adaptation des données}
+
+Pour l'application de l'algorithme KNN il semble recommandé\footnote{L'ouvrage de Scott V. Burger donné en bibliographie, recommande très fortement (page 189) de remplacer chaque valeur par sa moyenne dans sa colonne, afin que ``{\it toutes les mesures soient placées sur un pied d'égalité}".
+} de \RED{\bf ``normaliser" les chiffres de chaque caractéristique par substitution de leur moyenne de colonne}. La base de données a été adaptée en conséquence pour cet algorithme.
+
+\RED{\bf Les tests finaux de validation ont donné un meilleur résultat avec normalisation}.
+
+\esp
+
+\esp
+
+\subsection{Précisions sur l'utilisation d'algorithmes génétiques}
+
+L’utilisation d’algorithmes génétiques permet de résoudre des problèmes complexes d’optimisation ou de recherche de solutions, quand les méthodes classiques sont limitées ou inefficaces.
+
+Ils sont particulièrement utiles pour la sélection des meilleures combinaisons de variables dans un modèle de Machine Learning, en raison de leur capacité à explorer un très grand espace de recherche de façon intelligente et efficace.
+
+
+
+
+\clearpage
+
+\section{Méthodes utilisées et performances}
+
+\esp
+
+Les méthodes utilisées dans le cadre de cette étude ne peuvent pas toutes être testées selon un seul critère. Pour tester alors la performance des différentes méthodes de prédictions, il est nécessaire d'utiliser différents critères : 
+
+\esp
+
+\begin{enumerate}
+
+
+\item L'{\it accuracy} qui représente le taux de bonnes prédictions du modèle : si un individu en vie est prédit comme vivant par le modèle ou si un individu décédé est prédit comme décédé. Un taux d'accuracy élevé est préférable.
+
+\esp
+
+\item Le MSE : ``{\it mean squared error}"
+Un MSE large indique que les observations sont fortement dispersées autour du point  moyen, tandis qu'un plus petit MSE suggère l'inverse. Un MSE plus petit est donc préféré, il indique que les points sont peu dispersés autour du point moyen.
+
+\esp
+
+\item Le $R^2$ : 
+Un $R^2 = 0,8$ veut dire que $80\%$ de la variance des données sont expliqués, ce qui indique une forte corrélation entre les variables explicatives et la variable cible. Toutefois un $R^2$ élevé ne garantit pas toujours que le modèle est optimal.
+
+\end{enumerate}
+
+\esp 
+
+\subsection{Application de l'algorithme KNN}
+
+\esp
+
+Pour prédire la classe (ou une valeur d'individu) la méthode KNN ({\it K Nearest Neighbors}) considère les K observations (nombre devant être impair) les plus proches de l'individu et vote en fonction de leurs classes ou valeurs pour y affecter l'individu.
+
+
+
+\esp
+
+
+
+\subsection{Régression linéaire}
+
+Elle recherche un lien linéaire entre une variable à expliquer et une ou plusieurs variables explicatives. Elle se heurte à diverses difficultés, notamment la colinéarité éventuelle de certaines explicatives.
+
+La régression linéaire ne peut être mesurée qu'avec le $R^2$ et le MSE.
+
+
+
+\subsection{Régression logistique}\esp
+
+
+La {\it régression linéaire} cherche à prédire une variable numérique, tandis que la {\it régression logistique} cherche à prédire une variable catégorielle, en général un booléen.
+
+
+
+\clearpage
+
+
+
+\subsection{Le bayésien naïf}\esp
+\label{naive}
+La méthode bayésienne en classification automatique supervisée repose sur le \RED{\bf théorème de Bayes}, qui permet de calculer des {\bf probabilités conditionnelles} en utilisant des {\it informations a priori} et des {\it observations des données}. 
+
+Cette approche sert aux problèmes de classification supervisée : l’objectif est d’attribuer une étiquette (ou une classe) à une observation donnée :
+
+- on dispose de données d’entraînement $\Big ( (y_1\ecc ... \ecc y_m) \in  \{X_1\ecc ... \ecc X_m\} \ecc {\cal C}_i\Big )$ : un ensemble d’observations des caractéristiques d'un élément $y=(y_1\ecc ... \ecc y_m)$ \cad que $(y_1\ecc ... \ecc y_m) \in \{X_1\ecc ... \ecc X_m\}$, et de leurs classes possibles $\Big \{{\cal C}_1 \ecc ... \ecc {\cal C}_n \Big \}$  \cad que $y\in {\cal C}_i$.
+
+\esp
+
+- on souhaite prédire la classe ${\cal C}_i$ d'une observation $x$ non encore étiquetée.
+
+\esp
+
+La méthode bayésienne (1) estime la probabilité que l'observation $x$ appartienne à chaque classe ${\cal C}_i$, et (2) attribue l'observation à  la classe ayant la probabilité la plus élevée.
+
+\esp
+
+Le théorème de Bayes permet de calculer la probabilité conditionnelle $$P[x\in {\cal C}_i \;  /  \; x=(x_1\ecc ... \ecc x_m) \in \{X_1\ecc ... \ecc X_m\}]$$ c’est-à-dire la probabilité qu’une observation $x$ appartienne à une classe ${\cal C}_i$, connaissant ses caractéristiques $(x_1\ecc ... \ecc x_m)$.
+
+On estime la probabilité ``a posteriori" que l'observation $x=(x_1\ecc ... \ecc x_m)$ soit dans la classe ${\cal C}_i$ par la formule classique :
+$$P[x\in {\cal C}_i \; / \; x =(x_1\ecc ... \ecc x_m)] =
+{{P\Big [(x_1\ecc ... \ecc x_m) \; / \; {\cal C}_i  \Big ] \times P\Big [C_i\Big ]}\over {P\Big [(x_1\ecc ... \ecc x_m)\Big ]}}\quad \forall i$$
+en utilisant 
+
+. la vraisemblance d'observer $x$ dans la clase ${\cal C}_i$ : $\quad P\Big [(x_1\ecc ... \ecc x_m)\; / \; {\cal C}_i  \Big ] $
+
+. la probabilité ``a priori" de la classe ${\cal C}_i$ :  $\quad P\Big [C_i\Big ]$
+
+. la probabilité marginale de $x$ : $\quad P\Big [(x_1\ecc ... \ecc x_m)\Big ]$
+
+\esp
+
+
+L'Approche bayésienne naïve (BN) est une version simplifiée de la méthode bayésienne reposant sur l’hypothèse d’indépendance conditionnelle entre les caractéristiques $(x_1\ecc ... \ecc x_m)$. 
+
+\esp
+
+Elle permet la décomposition
+$$
+P\Big [(x_1\ecc ... \ecc x_m)\; / \; {\cal C}_i  \Big ] 
+=
+ \prod_{i=1}^m\; P\Big [x_i \; / \; {\cal C}_i \Big ] 
+$$
+avec  $P\Big [x_i\; / \; {\cal C}_i  \Big ]  $  la probabilité d'avoir la caractéristique $x_i$ en étant dans la classe ${\cal C}_i $.
+
+\esp
+
+La probabilité a posteriori devient alors :
+
+$$P[x\in {\cal C}_i \; / \; x =(x_1\ecc ... \ecc x_m)] \; \hbox{proportionnelle à}\; 
+ \prod_{i=1}^m\; P\Big [x_i \; / \; {\cal C}_i \Big ] \times P[{\cal C}_i]
+ \quad \forall i$$
+
+\esp
+
+{\bf Méthodologie du classificateur naïf bayésien} :
+
+\esp
+
+	1.	Estimation des probabilités a priori  $ P\Big [{\cal C}_i\Big ]$  basées sur la proportion d’observations dans chaque classe.
+	
+	\esp
+	
+	2.	Estimation des vraisemblances  :
+	
+	. Si les $x_i$ sont catégoriques, on utilise les fréquences observées.
+	
+	. Si les $x_i$ sont continues, on suppose souvent une distribution (ex. gaussienne) pour chaque $x_i \; / \; {\cal C}_i$.
+	
+	\esp
+	
+	3.	Prédiction : Pour une nouvelle observation , calculer  pour chaque classe , et choisir la classe avec la probabilité maximale.
+
+\esp
+
+Les points forts de la méthode :  facilité de programmation, efficacité (même avec des jeux de données volumineux), permet de traiter des cas de données manquantes, bon fonctionnement même si l’hypothèse d’indépendance est approximative.
+
+\esp
+
+Néanmoins, l'hypothèse d’indépendance est souvent irréaliste ; les probabilités mal estimées (ex. si une classe est sous-représentée) peuvent biaiser les résultats.
+
+\esp
+
+{\sc Exemple typique en R} d'un classificateur naïf bayésien sur des données comme le jeu de données Iris.
+
+\begin{verbatim}
+# Charger le package
+library(e1071)
+
+# Jeu de données Iris
+data(iris)
+
+# Diviser les données en apprentissage et test
+set.seed(123)
+index <- sample(1:nrow(iris), 0.7 * nrow(iris))
+train <- iris[index, ]
+test <- iris[-index, ]
+
+# Appliquer le classificateur naïf bayésien
+model <- naiveBayes(Species ~ ., data = train)
+
+# Prédire sur les données de test
+predictions <- predict(model, test)
+
+# Évaluer les performances
+table(Predicted = predictions, Actual = test$Species)
+\end{verbatim}
+
+\esp
+
+Etapes-clés de nos calculs :
+
+\begin{enumerate}
+\item utilisation du D\_train et du D\_test créés pour le KNN
+\item conversion de la variable-cible en un facteur
+\item analyse de l'association pour les variables catégorielles
+\item combinaison des résultats
+\item sélection des 2 variables les plus importantes
+\item entrainement du modèle BN avec les variables les plus importantes
+\item prédiction sur les données de test
+\item calcul de l'accuracy
+\item création d'une grille pour les 2 variables les plus importantes
+\item tracé du graphique
+\end{enumerate}
+
+\esp
+
+
+
+\clearpage
+
+\subsection{Les méthodes LDA et QDA}\esp
+
+Les méthodes de classification supervisée LDA (Analyse Discriminante Linéaire) et QDA (Analyse Discriminante Quadratique) sont des techniques statistiques utilisées pour classifier des observations dans des catégories ou classes prédéfinies, en fonction des caractéristiques ou des attributs observés. Ces deux méthodes se basent sur des modèles probabilistes, mais avec des hypothèses différentes concernant la distribution des données dans chaque classe.
+
+\subsubsection{Analyse Discriminante Linéaire (LDA)}\esp
+
+La méthode LDA est une méthode de classification qui cherche à trouver une \RED{\bf \underline{combinaison linéaire} de caractéristiques} qui sépare au mieux les différentes classes dans un espace de dimension inférieure. 
+
+L'objectif de LDA est de trouver un sous-espace de dimension inférieure (en général une droite ou un plan) qui permet de séparer au mieux les classes. Elle s'appuie sur des statistiques de la distribution des données dans chaque classe.
+
+
+\RED{\bf Il s'agit de maximiser la séparation entre les classes et de minimiser la variance à l'intérieur de chaque classe}.
+
+\esp
+
+Soit un ensemble de données avec $N$ observations $\{ x_1 \ecc x_2\ecc ... \ecc x_N \}$ ; on pose que ces données sont réparties dans $p$ classes distinctes $j$ : chaque observation $x$ est donc un ``vecteur de caractéristiques" dans un espace à $p$ dimensions.
+
+\esp
+
+Deux {\sc hypothèses}  :
+
+    (1)  Les données de chaque classe suivent une distribution {\bf normale multivariée} avec une moyenne et une covariance propres à chaque classe.
+    
+    (2) {\bf Les matrices de covariance des différentes classes sont supposées égales} ; toutes les classes partagent donc la même forme de dispersion (les mêmes "variances-covariances").
+
+\esp
+
+LDA cherche à \RED{\sc maximiser le rapport de la variance inter-classes à la variance d'une classe} : elle veut que les différentes classes soient éloignées les unes des autres (variance inter-classes), tout en ayant des données plus concentrées au sein de chaque classe (variance intra-classe).
+
+Donc
+
+    + Variance inter-classe : La distance entre les moyennes des différentes classes doit être aussi grande que possible.
+    
+    + Variance intra-classe : La dispersion au sein de chaque classe doit être aussi faible que possible.
+    
+Cela se traduit par une {\bf fonction de Fisher}, $J$, qui doit être maximisée :
+ $$ J={    {\hbox{variance intra-classe}} \over {\hbox{variance inter-classe}}    }$$
+
+En optimisant cette règle de décision, LDA cherche à séparer les classes de manière linéaire : cela donne lieu à une \RED{\bf fonction de décision linéaire} par rapport aux variables d'entrée :  \RED{\sc la frontière de décision entre les classes doit être une droite}.
+
+\esp
+
+\RED{\sc Règle de décision} :
+
+    $$P(y=k/x)\quad \hbox{proportionnel à}\quad   exp(-{1\over 2}\;  (x-\mu_k)^T\; \Sigma_k^{-1}(x-\mu_k))$$
+    où $x$ est le vecteur des caractéristiques, $\mu_k$ la moyenne de la classe $k$ et $\Sigma$ la matrice de covariance (supposée identique pour toutes les classes).
+    
+    Si les classes ont des covariances différentes, la méthode ne fonctionnera pas bien.
+    
+    \esp
+    
+\subsubsection{Analyse Discriminante Quadratique (QDA)}\esp
+
+QDA est similaire à LDA, mais contrairement à LDA, {\bf QDA ne suppose pas que les matrices de covariance soient égales entre les classes}. Cela permet à chaque classe d'avoir sa propre matrice de covariance, ce qui rend QDA plus flexible et mieux adapté aux cas où les classes ont des formes de dispersion différentes.
+
+Hypothèse sous-jacente : les données de chaque classe suivent une distribution normale multivariée, mais les matrices de covariance peuvent être différentes d'une classe à l'autre.
+
+ QDA cherche à \RED{\sc maximiser la probabilité d'appartenir à une classe}, mais en permettant des matrices de covariance distinctes pour chaque classe. 
+
+Cette différence conduit à une \RED{\bf fonction de décision quadratique}, ce qui signifie que \RED{\sc la frontière de décision entre les classes sera une courbe (quadratique)}, contrairement à la frontière linéaire dans le cas de LDA. 
+
+\esp
+
+La fonction de densité de probabilité d'une distribution normale multivariée pour la classe k est donnée par :
+$$
+f_k(x) 
+=
+{1 \over {   (2\, \pi )^{p \over  2} \;  \vert \Sigma_k\vert ^{1\over 2} }}
+\; exp \left (
+-{1 \over 2}\; (x-\mu_k)^T \;  \Sigma_k  ^{-1} (x-\mu_k) 
+\right )
+$$
+avec $\mu_k$ le vecteur moyen de la classe k,
+  $\Sigma_k$ la matrice de covariance de la classe $k$,
+    $x$ le vecteur de caractéristiques.
+    
+\esp
+
+\RED{\bf Règle de décision} :
+
+Fonction de décision pour attribuer $x$ à la classe $k$
+$$\hat y =arg\, \max_k \left (log P(y=k)-{1\over 2}\; (x-\mu_k)^T\; \Sigma_k^{-1}\; (x-\mu_k) \right )$$
+implique que la frontière de décision entre les classes est quadratique, c'est-à-dire qu'elle peut être courbe.
+
+\esp
+
+QDA peut modéliser des classes ayant des distributions différentes (c’est-à-dire des variances et covariances différentes) ; si les classes ont des formes non linéaires ou si elles présentent des dispersions très différentes, QDA peut fournir une meilleure performance que LDA.
+    
+En revanche, avec QDA on aura plus de paramètres à estimer (notamment la matrice de covariance pour chaque classe), ce qui peut rendre le modèle plus complexe à entraîner, surtout avec peu de données.
+    
+    On peut avoir un risque de sur-apprentissage (overfitting) : en raison du nombre élevé de paramètres à estimer, QDA est plus susceptible de sur-ajuster les données d'entraînement, en particulier quand il y a peu d'exemples par rapport au nombre de dimensions.
+ 
+\esp 
+ 
+ 
+    \esp
+    
+    \subsubsection{Comparaison des méthodes NB, LDA et QDA}\esp
+
+    
+{\bf Les étapes-clés de BN, LDA et QDA} :
+
+\begin{enumerate}
+\item utilisation du D\_train et du D\_test créés pour le KNN
+\item conversion des variables-cibles en facteurs
+\item histogrammes pour vérifier la distribution des données
+\item q-q plots pour vérifier la normalité des données
+\item entrainement du modèle bayésien naïf BN
+\item entrainement du modèle LDA
+\item prédiction LDA
+\item entrainement du modèle QDA
+\item prédiction QDA
+\item calcul des taux AUC
+\end{enumerate}
+
+
+
+\esp
+
+LDA est moins flexible : efficace lorsque les covariances des classes sont similaires.
+
+QDA est plus efficace quand les covariances des classes différentes (en particulier quand les données sont plus complexes et ne suivent pas des distributions de même forme).
+
+
+\esp
+
+\esp
+
+\subsection{La méthode Random Forest}\esp
+
+Les résultats de cette méthode peuvent être mesurés si les données sont toutes de même type ; or certaines variables sont binaires tandis que d'autres ne le sont pas. Il nous est donc uniquement possible de mesurer la performance de cette méthode en utilisant le critère MSE. 
+\esp
+
+
+\clearpage
+
+\section{Travail supplémentaire : la méthode SIRUS}\esp
+
+\esp
+
+En recherchant des méthodes existantes, j'ai découvert cet algorithme dans une revue scientifique citée en bibliographie.
+
+\esp
+
+{\bf SIRUS : Statistical Interactive Regression and Unsupervised Clustering}
+
+SIRUS est un modèle d'analyse de données multivariées qui repose sur des concepts similaires de régression et de clustering à ceux de LDA et QDA.
+
+\esp
+
+\RED{\bf SIRUS est en fait une méthode hybride qui combine des éléments de {\bf régression statistique} et de {\bf clustering (segmentation des données) supervisé ou non supervisé}, souvent utilisée dans des contextes où les données sont très complexes et où une analyse multivariée est nécessaire}.
+
+\esp 
+ 
+Plusieurs autres méthodes combinent, comme SIRUS, des éléments supervisés et non supervisés :  l'analyse en composantes principales (PCA), les réseaux de neurones. 
+
+\esp
+
+
+On va utiliser SIRUS en tant que méthode de classification supervisée : {\bf SIRUS, Supervised Interactive Regression and Unsupervised Segmentation}
+
+\esp
+
+Sous cette forme, le modèle SIRUS est conçu pour traiter des données complexes en exploitant les deux approches :
+
+    - Supervisée : mettre au point une fonction de classification à partir d'exemples étiquetés.
+    
+    -  Non supervisée : appliquer une segmentation non supervisée pour affiner la structure des données, par exemple, en segmentant les données en groupes (clusters) de manière à ce que les classes internes soient mieux séparées.
+    
+    \esp
+    
+
+    1. La phase supervisée :
+    
+        . un modèle supervisé de régression estime les relations entre les variables indépendantes (caractéristiques des observations) et les classes de sortie ;
+        
+        . le modèle apprend à partir des données étiquetées (supervisées) à prédire les classes pour de nouvelles observations en utilisant des règles basées sur les exemples étiquetés.
+        
+        \esp
+        
+    2. Phase non supervisée :
+    
+        . simultanément à la phase supervisée, le modèle procède à une segmentation non supervisée des données en clusters ; cela peut être fait en utilisant des techniques comme la segmentation par K-means ou d'autres méthodes de clustering ;
+        
+        . cette segmentation permet de regrouper les données en ensembles homogènes en fonction de leurs caractéristiques, en séparant les différentes structures ou sous-groupes présents dans les données ;
+        
+    L'idée ici est que ces segments (ou clusters) aident à mieux appréhender la structure des classes et à affiner les résultats de classification supervisée.
+    
+    \esp
+    
+    3. Combinaison des deux approches :
+    
+    Une fois les segments créés par la méthode non supervisée et la classification effectuée de manière supervisée, ces deux approches sont combinées pour ajuster les prédictions finales.
+    
+     L'objectif est d'utiliser les segments obtenus par le clustering pour guider la phase supervisée, en affinant les frontières de décision pour mieux séparer les classes.
+        
+        
+        
+L'apprentissage supervisé fournit une base solide à partir des étiquettes, permettant de mieux identifier des sous-structures cachées dans les données ; tandis que l'approche non supervisée aide à mieux segmenter et comprendre la structure des données avant d'effectuer la classification.
+
+\esp
+
+ Cette méthode est particulièrement utile lorsque la distribution des données est complexe ou lorsque les classes sont mal séparées dans l’espace des caractéristiques. 
+ 
+ \RED{\bf SIRUS peut fonctionner dans des contextes où des approches purement supervisées (comme LDA ou QDA) ou non supervisées (comme K-means) échouent à fournir des résultats satisfaisants}. 
+ 
+ \esp
+ 
+{\bf Les démarches de SIRUS} :
+
+\begin{enumerate}
+\item Prétraitement des données :
+ préparer les données pour la phase de modélisation. 
+ 
+ \esp
+ 
+ \item Phase supervisée :
+le modèle de régression supervisée est entraîné sur les données étiquetées pour prédire les classes. Cela peut se faire par une régression logistique, une machine à vecteurs de support (SVM), ou des arbres de décision.
+
+  La règle de décision pour un modèle supervisé f(x) pourrait être :
+ $$     f(x)=arg\; max_k\; P(y=k/x)$$
+      où $P(y=k/x)$ est la probabilité d'appartenance à la classe $k$ donnée x, et $f(x)$ la prédiction de la classe.
+      
+      \esp
+      
+   Selon le modèle choisi, une {\bf fonction de coût supervisée}, ${\cal L}_{\hbox{supervisée}}$, est optimisée. 
+   
+   Par exemple, pour un classifieur linéaire basé sur la régression logistique :
+     $$ {\cal L}_{\hbox{supervisée}} =- \sum_{i=1}^ N [y_i\; log(\hat y_i)+(1-y_i)\; log(1-\hat y_i)]$$
+      où $\hat y_i$ est la prédiction de la classe pour l'observation $i$, et $y_i$ est la classe réelle.
+      
+\esp
+
+ \item Phase non supervisée (clustering) :
+ 
+Une segmentation non supervisée est réalisée sur les données, généralement à l’aide de techniques comme le K-means, le clustering hiérarchique, ou d'autres algorithmes qui divisent les données en groupes internes homogènes.
+    
+\esp
+
+
+    
+Par exemple, la {\bf Segmentation K-means} : Si on utilise K-means comme technique de clustering, l'objectif est de partitionner les données $X=\{x_1\ecc x_2\ecc ... \ecc x_N\}$ en $K$ clusters, où chaque cluster $C_k$ contient des données similaires.
+    
+\esp
+
+
+      L'algorithme K-means cherche à minimiser la fonction de coût suivante :
+    $$  {\cal L}_{\hbox{clustering}}=\sum_{k=1}^K \; \sum_{x_i\in C_k} \; \Vert x_i-\mu_k\Vert^2$$
+      où $\mu_k$ est le centroïde du cluster $k$ et $\Vert x_i-\mu_k \Vert^2$ est la distance quadratique entre un point $x_i$ et son centroïde $\mu_k$.
+      
+
+    
+ 
+ \esp
+     
+    
+\item Fusion des résultats supervisés et non supervisés
+
+Une fois que les étapes supervisées et non supervisées sont terminées, SIRUS combine les résultats des deux approches pour améliorer la classification. L'idée ici est d'utiliser l'information extraite de la segmentation non supervisée pour affiner les décisions prises par le modèle supervisé.
+
+\esp
+
+
+Cette étape de fusion peut être réalisée de différentes manières :
+
+    + Post-traitement des prédictions supervisées : Après que le modèle supervisé ait attribué des classes, les résultats peuvent être ajustés en fonction des clusters non supervisés. Par exemple, si des points d'une même classe sont regroupés dans un même cluster, le modèle peut renforcer la prédiction de ces classes.
+    
+        ◦ Exploitation des clusters pour ajuster les frontières : Les clusters identifiés peuvent être utilisés pour ajuster les frontières de décision du modèle supervisé, permettant de mieux gérer les classes mal séparées ou complexes.
+        
+    + Fusion probabiliste : Une approche possible est d'intégrer les scores de classification issus de l'approche supervisée avec la densité ou la probabilité des clusters pour ajuster la classification finale. Par exemple, pour chaque cluster $C_k$, une probabilité $P(y=k/x)$ peut être calculée en combinant la probabilité issue du modèle supervisé et l'appartenance au cluster.
+    
+    \esp
+    
+\item Prédiction finale
+
+La phase finale consiste à appliquer le modèle fusionné pour prédire les classes pour les nouvelles observations. La décision finale $\hat y$ est basée sur la combinaison des informations supervisées et non supervisées, souvent en utilisant une règle de décision comme :
+$$\hat y=arg\; \max_k (P_{\hbox{supervisée}}(y=k/x)\; P_{\hbox{cluster}}(C_k/x))$$
+où $P_{\hbox{supervisée}} (y=k/x)$ est la probabilité d'appartenir à la classe $k$ selon le modèle supervisé, et $P_{\hbox{cluster}}(C_k/x) $ est la probabilité d'appartenir au cluster $C_k$ selon la segmentation non supervisée.
+\end{enumerate}
+
+    \esp
+
+{\bf Les étapes-clés} :
+
+\begin{enumerate}
+\item télécharger la librairie SIRUS,
+\item utilisation du D\_train et du D\_test créés pour le KNN
+\item entrainement du modèle SIRUS
+\item visualisation des règles générées par SIRUS
+\item prédiction sur l'ensemble de test
+\item conversion des probabilités en classe binaire
+\item évaluation des performances
+\end{enumerate}
+
+
+\esp
+
+\RED{\sc {\Large SIRUS est l'une des meilleures méthodes, au regard de l'accuracy}}.
+
+
+
+\esp
+
+
+\esp
+
+
+\clearpage
+\section{Utilisation d'un algorithme génétique}\esp
+\label{Prob44}
+
+Un algorithme génétique (AG) est une méthode d’optimisation inspirée de la théorie de l’évolution naturelle ; il fait partie des algorithmes dits évolutionnaires et repose sur les principes de sélection naturelle : croisement (reproduction) et mutation.
+
+Il sert à optimiser la sélection des variables.
+
+\esp
+
+\subsection{Objectif d’un algorithme génétique}
+
+Il s'agit de trouver une solution optimale ou quasi-optimale à un problème complexe en explorant un très grand espace de possibilités.
+
+Il est utilisé quand les méthodes classiques sont inefficaces ou trop coûteuses.
+
+
+\subsection{Étapes principales}
+
+\begin{enumerate}	
+
+\item	Initialisation : créer une population aléatoire d’individus (solutions candidates) ; chaque individu est généralement représenté par un vecteur binaire (ex: [1, 0, 1, 1, 0, 0]).
+	
+	\esp
+	
+\item	Évaluation (fitness) : on calcule la valeur de la fonction objectif (ou de fitness) pour chaque individu.
+	
+Par exemple, pour un modèle de Machine Learning, ça peut être l’accuracy, le $R^2$, etc.
+	
+	\esp
+	
+
+\item	Sélection : les meilleurs individus (ceux avec la meilleure fitness) sont sélectionnés pour se reproduire.
+
+Méthodes fréquentes : sélection par tournoi, roulette, etc.
+	
+	\esp
+	
+
+\item	Croisement (crossover) : on combine les gènes de deux parents pour créer un ou plusieurs enfants.
+
+Objectif : mélanger les bonnes caractéristiques.
+	
+	\esp
+	
+
+\item	Mutation : des gènes sont modifiés aléatoirement pour introduire de la diversité.
+
+Exemple : changer un bit de 0 à 1 ou inversement.
+	
+	\esp
+	
+
+\item	Remplacement : la nouvelle génération remplace l’ancienne, et le cycle recommence.
+	
+	\esp
+	
+	
+\item	Arrêt : le processus s’arrête après un certain nombre de générations, ou quand la fitness ne s’améliore plus.
+	
+	\end{enumerate}	
+
+
+\subsection{Un exemple simple, adapté et repris dans notre étude}
+
+\esp
+
+Supposons qu’on cherche à sélectionner les meilleures variables pour un modèle de classification :
+
+	•	Individu = vecteur binaire indiquant les variables sélectionnées ou non.
+	
+	•	Fitness = accuracy du modèle construit avec ces variables.
+	
+	•	L’algorithme évolue pour trouver le meilleur sous-ensemble de variables.
+
+
+\subsection{Avantages}
+
+\esp
+
+	•	Adapté aux problèmes complexes (grandes dimensions, espace de recherche discontinu).
+	
+	•	Peut éviter de rester bloqué dans un minimum local.
+	
+	•	Très utile pour la sélection de variables, l’optimisation d’hyperparamètres, le feature engineering, etc.
+
+
+
+\subsection{Inconvénients}
+
+\esp
+
+	•	Peut être lourd en calcul.
+	
+	•	Les performances dépendent beaucoup du choix des paramètres (taille population, mutation, croisement, etc.).
+	
+	•	Résultat pas toujours garanti (aléatoire).
+
+
+\section{Comparaison des modèles avec PYMC et autres méthodes de comparaisons provenant des notebooks}
+
+\esp
+
+\begin{itemize}
+\item Régression logistique bayésienne avec PYMC (en simulant plusieurs lois)
+
+\item Comparaison de modèles bayésiens - ``bayes factor" et ``LOO"
+
+\item Loi de Dirichlet : modélisation. des proportions de classes
+
+\item Le skewness : asymétrie
+
+\item Discrimination (binning) 
+\end{itemize}
+
+
+\clearpage
+
+\section{Conclusions des deux études}
+
+\esp
+
+\subsection{Le traitement des variables de l'étude 1}
+
+\esp
+
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=15cm]{Corr1}
+			\caption{Matrice d'autocorrélation}
+		\label{fig:21}
+	\end{figure}
+	On a supprimé les variables de corrélation avec la variable-cible inférieure à $10\%$.
+		
+	\clearpage
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=5cm]{loi}
+			\caption{Schéma des lois testées : alpha, beta, théta}
+		\label{fig:35}
+	\end{figure}
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{Comp1}
+			\caption{Comparaison des modèles bayésiens}
+		\label{fig:25}
+	\end{figure}
+	
+	\clearpage
+Commentaire des graphiques précédents : Analyse visuelle des traces MCMC — Modèle Bayésien Logistique
+
+L'image montre les traces et les distributions postérieures des variables aléatoires du modèle PyMC appliqué à la classification binaire des étudiants (Dropout vs Graduate).
+
+\esp
+
+
+Variables analysées
+
+    •    alpha : constante du modèle (biais),
+
+    •    beta : coefficients associés à :
+
+    ◦    Admission grade,
+
+    ◦    Age at enrollment (2 coefficients donc 2 courbes de couleur différente),
+
+    •    theta : probabilité estimée de succès (Graduate) pour chaque individu.
+
+\esp
+
+
+Partie gauche : Distributions postérieures
+
+    •    On observe la forme des distributions a posteriori :
+
+    ◦    alpha suit une distribution unimodale centrée autour de 1 (légèrement biaisée vers la gauche),
+
+    ◦    beta[0] est négatif (probablement l'effet de Admission grade),
+
+    ◦    beta[1] est positif (effet de Age at enrollment), ce qui suggère que l’âge augmente la probabilité d’être Graduate,
+
+    ◦    theta affiche une belle diversité selon les individus (courbes colorées) avec un mode autour de 0.7–0.75.
+
+\esp
+
+
+Partie droite : Traces MCMC
+
+    •    Permet de vérifier la convergence des chaînes de Markov :
+
+    ◦    alpha, beta, theta présentent une bonne exploration de l’espace des paramètres, sans dérive visible,
+
+    ◦    pas de signe d’autocorrélation forte ni de stationnarité douteuse,
+
+    ◦    les chaînes sont mélangées de façon satisfaisante.
+
+\esp
+
+
+Conclusion sur la qualité des traces :
+
+    •    Le modèle a convergé correctement.
+
+    •    Les échantillons sont stables et représentatifs de la postérieure.
+
+    •    Le signal theta montre bien la variabilité inter-individuelle dans les probabilités prédites.
+
+\esp
+
+
+Interprétation : 
+le modèle montre que :
+
+    •    Une meilleur Admission grade tend à réduire la probabilité d’être Dropout (coefficient négatif),
+
+    •    Un âge plus élevé à l’entrée est positivement associé à la réussite (Graduate),
+
+    •    Les probabilités (theta) sont bien calibrées autour de 0.7, ce qui indique une bonne capacité de séparation entre les deux classes.
+
+
+\clearpage
+	
+		\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{LOO1}
+			\caption{Comparaison des modèles bayésiens par facteurs de Bayes et LOO}
+		\label{fig:55}
+	\end{figure}
+
+Comparaison bayésienne entre deux modèles (LOO)
+
+Ce graphique montre la comparaison entre deux modèles bayésiens via la métrique ELPD-LOO (Expected Log Predictive Density — Leave-One-Out),  
+obtenue avec la fonction `az.compare()` et visualisée avec `az.plot\_compare()`.
+
+
+\esp
+
+
+
+Modèles comparés :
+
+- Modèle Simple : `Target\_binary ~ Admission grade`
+
+- Modèle Complexe : `Target\_binary ~ Admission grade + Age at enrollment`
+
+
+\esp
+
+
+
+Lecture du graphique :
+
+- L'axe horizontal représente l'ELPD-LOO (plus il est élevé, meilleur est le modèle).
+
+- Chaque point représente la moyenne de l'ELPD pour un modèle.
+
+- Les barres horizontales sont des intervalles de confiance (erreur standard de l'ELPD).
+
+- Le modèle le plus performant est affiché en haut (ranking automatique par ArviZ).
+
+
+\esp
+
+
+Interprétation :
+
+- Les deux modèles ont des performances très similaires (ELPD proches).
+
+- Le modèle simple est légèrement mieux classé (positionné en haut).
+
+- Toutefois, les intervalles se chevauchent fortement, indiquant que la différence de performance n’est pas statistiquement significative.
+
+
+\esp
+
+
+
+Conclusion :
+L’ajout de la variable `Age at enrollment` n’améliore pas significativement la performance prédictive du modèle.  
+
+Le modèle le plus parcimonieux (`Admission grade` seul) est donc suffisant dans ce contexte.
+
+
+
+\clearpage
+		\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{Diri1}
+			\caption{Répartition des étudiants pour le succès, le redoublement, l'abandon (en proportion)}
+		\label{fig:26}
+	\end{figure}
+	
+	Visualisation d’un a priori Dirichlet
+
+Ce graphique représente 1000 tirages de proportions selon une loi de Dirichlet avec un vecteur de paramètres $\mathbf{\alpha} = [2, 2, 2]$.
+
+
+\esp
+
+
+Contexte :
+
+- La Dirichlet est une distribution multivariée définie sur des proportions qui doivent toujours sommer à 1.
+
+- Le paramètre $\alpha_i$ contrôle notre croyance a priori sur la proportion de chaque classe avant d’avoir observé les données.
+
+- Ici, les $\alpha_i$ sont tous égaux (=2), ce qui représente une croyance symétrique et non-informative (on suppose a priori que chaque classe est également probable).
+
+\esp
+
+
+Lecture du graphique :
+
+- L’axe des abscisses représente les proportions possibles pour chaque classe (entre 0 et 1).
+
+- L’axe des ordonnées représente la fréquence d’occurrence de chaque proportion sur les 1000 tirages.
+
+- Les classes Dropout (orange), Enrolled (bleu), et Graduate (vert) sont représentées de manière empilée.
+
+
+\esp
+
+
+
+Interprétation :
+
+- On observe que les proportions tirées varient principalement entre 0.1 et 0.6, avec un maximum de fréquence autour de 0.3 pour chaque classe.
+
+- Aucun tirage n’approche une domination d’une seule classe (ex. : proportion > 0.8), ce qui est cohérent avec un a priori équilibré.
+
+- Cela reflète une incertitude modérée : on penche pour une répartition relativement homogène entre les 3 classes, sans certitude extrême.
+
+
+
+\esp
+
+
+Conclusion :
+Ce graphique illustre bien la nature probabiliste et incertaine d’un a priori Dirichlet symétrique, souvent utilisé en classification bayésienne multinomiale ou dans les modèles de mélange.
+
+Remarque : Si les paramètres $\alpha$ avaient été très petits (ex. : 0.1), les distributions seraient plus extrêmes (pic autour de 0 ou 1).
+
+\clearpage
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{Skew1}
+		\caption{Skewness }
+		\label{fig:27}
+	\end{figure}
+	
+	Loi Skew-Normale — Illustration de l’asymétrie
+
+Le graphique ci-dessus représente la fonction de densité d’une distribution Skew-Normale avec un paramètre d’asymétrie $a = 5$.
+
+Lecture du graphique :
+
+- L’axe des abscisses ($x$) correspond aux valeurs aléatoires possibles.
+
+- L’axe des ordonnées représente la densité de probabilité.
+
+- La courbe montre une forme non symétrique, avec une queue étendue vers la droite.
+
+- Le pic est décalé à gauche, ce qui traduit une asymétrie positive (ou skewness $>$ 0).
+
+\esp
+
+
+Interprétation :
+
+- Une loi normale classique est parfaitement symétrique autour de sa moyenne.
+
+- La Skew-Normale introduit un paramètre d’asymétrie $a$ :
+
+  - Si $a > 0$ : la distribution est décalée vers la gauche (queue à droite).
+  
+  - Si $a < 0$ : la distribution est décalée vers la droite (queue à gauche).
+  
+  - Si $a = 0$ : on retrouve une loi normale standard.
+
+\esp
+
+
+Dans cet exemple avec $a = 5$, la distribution modélise une variable concentrée autour de 0, mais avec plus de valeurs extrêmes positives, ce qui peut refléter des phénomènes réels comme :
+
+- les revenus (souvent très asymétriques),
+
+- les notes scolaires (tendance à la surperformance ou sous-performance),
+
+- les temps de réponse dans une expérience.
+
+\esp
+
+
+Pourquoi est-ce utile en pratique ?
+
+- La loi Skew-Normale est précieuse quand les données ne sont pas gaussiennes mais présentent un biais directionnel.
+
+- Elle permet :
+
+  - une meilleure modélisation bayésienne,
+  
+  - une meilleure estimation de la densité,
+  
+  - une prise en compte du skew dans la prédiction.
+
+Elle est utilisée comme a priori asymétrique dans certains modèles bayésiens, ou comme composant de mixture models.
+
+\esp
+
+
+La Skew-Normale est une extension souple de la normale, capable d’intégrer l’asymétrie souvent observée dans les données du monde réel.
+
+
+	\clearpage
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{Binning1}
+		\caption{Discretisation de la variable ``Admition\_grade" en 3 groupes de niveaux : faible (moins de 10)/moyen (entre 10 et 15)/élevé (au-dessus de 15)}
+		\label{fig:28}
+	\end{figure}
+
+Effet du Binning sur la variable "Admission grade"
+
+Ce graphique montre comment la variable continue `Admission grade` a été discrétisée (binnée) en 3 catégories : Faible, Moyen et Élevé, puis croisée avec la variable cible (`Target\_label`) représentant le statut final des étudiants :  
+
+- Dropout (abandons),
+
+- Enrolled (encore inscrits),
+
+- Graduate (diplômés).
+
+\esp
+
+
+Lecture du graphique :
+
+- Chaque barre représente le nombre d’étudiants dans une classe de note (`Admission grade`).
+
+- Les couleurs indiquent la répartition des classes cibles dans chaque bin : 
+
+  - Blue Diplômés (Graduate)
+  
+  - Orange Abandons (Dropout)
+  
+  - Green Inscrits (Enrolled)
+
+\esp
+
+
+Interprétation :
+
+- Les étudiants avec une note "Élevée" sont très peu nombreux mais sont majoritairement diplômés.
+
+- La majorité des abandons se situent dans les classes "Faible" et "Moyen".
+
+- Plus la note d’admission est faible, plus le risque d’abandon semble élevé.
+
+\esp
+
+
+Intérêt de la discrétisation :
+
+- Le binning transforme une variable numérique continue (`Admission grade`) en variable catégorielle ordonnée.
+
+- Cela facilite :
+
+  - les analyses exploratoires,
+  
+  - les modèles explicatifs (arbres, Naive Bayes…),
+  
+  - la visualisation des tendances.
+
+\esp
+
+
+Conclusion : la variable `Admission grade`, une fois discrétisée, révèle une forte corrélation avec la réussite académique. Ce type de transformation peut donc être très utile dans une perspective prédictive ou interprétative.
+
+\clearpage
+\subsection{Les aboutissants de l'étude 1}
+
+\esp
+
+Ils peuvent être synthétisés ainsi :
+
+\begin{itemize}
+
+\item Avant sélection des données par algorithme génétique, les trois meilleurs modèles sont 
+
+(1) la méthode SIRUS (accuracy de 91\%)
+
+(2) la régression logistique. (accuracy de 80\%)
+
+(3) LDA. (accuracy de 80\%)
+
+\esp
+
+\item Après utilisation d'un algorithme génétique, l'une des meilleures méthodes est la régression logistique
+
+
+
+\end{itemize}
+
+	
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{ConfReg1}
+			\caption{Matrice de confusion pour la régression logistique avec utilisation d'un algorithme génétique}
+		\label{fig:23}
+	\end{figure}
+Les chiffres sur la diagonale première représentent pour chaque classe le bon nombre d'élèves prédis.
+
+\clearpage 
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=12cm]{Class1}
+		\caption{Comparaison des modèles au regard de l'accuracy}
+		\label{fig:24}
+	\end{figure}
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{MarkConf1}
+		\caption{Matrice de confusion pour le bayésien-markovien (pas très performant, 32\% d'accuracy)}
+		\label{fig:29}
+	\end{figure}
+	Les chiffres sur la diagonale première représentent pour chaque classe le bon nombre d'élèves prédis.
+
+	\clearpage
+
+\esp
+
+\subsection{Le traitement des variables de l'étude 2}
+
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=15cm]{Carte1}
+			\caption{Carte de la valeur médiane des maisons en Californie}
+		\label{fig:61}
+	\end{figure}	
+\clearpage
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=15cm]{Corr2}
+			\caption{Matrice des corrélations}
+		\label{fig:71}
+	\end{figure}	
+	
+	\clearpage
+	
+		\clearpage
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{loi2}
+			\caption{Schéma des lois testées : alpha, beta, théta}
+		\label{fig:32}
+	\end{figure}
+	
+Analyse des traces MCMC — Modèle Bayésien sur les prix du logement
+
+Ce graphique présente les traces et distributions postérieures issues du modèle de régression logistique bayésienne, visant à prédire si un logement a un prix supérieur ou non à la médiane (`Target\_binary`), à partir de deux variables explicatives :  
+
+- `median\_income` (revenu médian du quartier),  
+
+- `housing\_median\_age` (âge médian des logements).
+
+
+\esp
+
+
+
+Lecture du graphique :
+
+Le graphique affiche pour chaque paramètre du modèle :
+
+- À gauche : la densité postérieure (distribution des valeurs possibles après apprentissage).
+
+- À droite : les traces MCMC, c’est-à-dire les valeurs obtenues à chaque itération de l’échantillonnage.
+
+\esp
+
+
+Variables visibles :
+
+- `alpha` : constante du modèle (interception).
+
+- `beta` : coefficients associés aux deux variables explicatives.
+
+- `theta` : probabilités prédites pour chaque observation (sigmoïde de `alpha + X·beta`).
+
+
+
+\esp
+
+
+Ce que montre ce graphique :
+
+- Stabilité des traces : Les chaînes de Markov (à droite) sont bien mélangées, sans dérive ni rupture $\longrightarrow$ signe d’une bonne convergence.
+
+- Forme des distributions :
+
+  - `alpha` et les deux `beta` suivent des distributions concentrées autour de leur moyenne.
+  
+  - Cela indique que le modèle a appris des effets significatifs pour les variables.
+  
+- `theta` (probabilités) est très concentrée autour de 1 pour de nombreuses observations $\longrightarrow$ une forte probabilité que les logements prédits soient au-dessus ou en dessous de la médiane, sans grande incertitude.
+
+
+\esp
+
+
+Interprétation :
+
+- Le modèle semble avoir bien convergé.
+
+- La variable `median\_income` influence fortement la probabilité qu’un logement soit cher (valeurs élevées du coefficient `beta`).
+
+- La visualisation de `theta` suggère que le modèle est très confiant dans ses prédictions pour la plupart des cas.
+
+
+\esp
+
+
+
+Prochaines étapes possibles :
+
+- Étudier les valeurs numériques avec `az.summary(trace\_logistic)`.
+
+- Faire une prédiction sur un jeu de test.
+
+- Évaluer la performance via une courbe ROC, une matrice de confusion, ou le Brier score.
+
+Cette analyse graphique est une étape essentielle pour valider la qualité de l’échantillonnage et de la modélisation bayésienne.
+
+
+\clearpage
+
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{LOO2}
+			\caption{Comparaison des modèles bayésiens par facteurs de Bayes et LOO}
+		\label{fig:62}
+	\end{figure}
+	
+	Comparaison de modèles bayésiens — Critère LOO (Expected Log Predictive Density)
+
+Ce graphique montre la comparaison de deux modèles bayésiens pour prédire si une maison est chère (au-dessus de la médiane des prix) :
+
+- Modèle Simple : basé uniquement sur `median\_income`.
+
+- Modèle Complexe : basé sur `median\_income` et `housing\_median\_age`.
+
+\esp
+
+
+Lecture du graphique :
+
+- L’axe horizontal représente la valeur de ELPD-LOO (Expected Log Pointwise Predictive Density).
+
+- L’axe vertical affiche les modèles comparés.
+
+- Le cercle représente la valeur centrale estimée de `elpd\_loo` pour chaque modèle.
+
+- Les barres horizontales sont les intervalles de confiance (erreur standard).
+
+- Plus la valeur est élevée (vers la droite), meilleure est la performance prédictive du modèle.
+
+\esp
+
+
+Interprétation :
+
+- Le modèle complexe (avec 2 variables explicatives) a une valeur ELPD-LOO plus élevée, ce qui indique une meilleure capacité prédictive.
+
+- La différence entre les deux modèles est suffisamment importante et robuste (écart visible + faible recouvrement des barres) pour conclure que le modèle complexe est préféré.
+
+- Cela suggère que `housing\_median\_age` apporte une information supplémentaire utile à la prédiction du prix des logements.
+
+\esp
+
+
+Conclusion :
+
+L'ajout de `housing\_median\_age` améliore significativement le modèle bayésien.  
+
+Ce type d’analyse permet de comparer rigoureusement des modèles concurrents en tenant compte de l’incertitude.
+
+Le critère LOO est une alternative bayésienne aux méthodes comme l’AIC/BIC dans les modèles classiques.
+
+	
+		\clearpage
+		
+		
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{Diri2}
+		\caption{Répartition des valeurs médianes des maisons}
+		\label{fig:53}
+	\end{figure}
+	
+	Tirages de proportions selon une loi de Dirichlet — Prix des logements
+
+Ce graphique montre une simulation de 1000 tirages de proportions générés à partir d’une loi de Dirichlet avec des paramètres `alpha = [2, 2, 2]`, ce qui correspond à une croyance a priori uniforme sur les proportions des trois classes de prix :
+
+- Bas
+
+- Moyen
+
+- Élevé
+
+\esp
+
+
+Qu’est-ce que la loi de Dirichlet ?
+
+La Dirichlet est une distribution de probabilité multivariée adaptée pour modéliser des proportions qui doivent sommer à 1, par exemple dans le cas de classes mutuellement exclusives.
+
+\esp
+
+
+Interprétation du graphique :
+
+- L’axe horizontal représente la proportion associée à chaque classe.
+
+- L’axe vertical indique la fréquence d’apparition de ces proportions sur les 1000 tirages.
+
+- Les bars empilées montrent comment la masse de probabilité est distribuée entre les trois classes :
+
+  - La forme centrée autour de ~1/3 reflète l’hypothèse a priori symétrique.
+
+  - Il y a une variabilité naturelle dans les proportions possibles : certaines classes dominent dans certains tirages, d’autres non.
+
+\esp
+
+
+Application au projet `housing` : dans notre contexte, cette loi pourrait être utilisée :
+
+- Pour modéliser l’incertitude sur les proportions de logements dans chaque tranche de prix (Bas, Moyen, Élevé),
+
+- Comme a priori bayésien dans un modèle de classification multinomiale ou un modèle de mélange.
+
+La Dirichlet est donc un outil fondamental pour représenter des croyances initiales sur la répartition des classes, tout en permettant leur mise à jour après observation des données.
+
+	\clearpage
+		\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{Skew2}
+		\caption{Skewness }
+		\label{fig:57}
+	\end{figure}
+	
+	Distribution Skew-Normale
+
+Ce graphique illustre une distribution Skew-Normale avec un paramètre d’asymétrie `a = 5`, ce qui signifie que la courbe est asymétrique vers la droite.
+
+\esp
+
+
+Pourquoi la Skew-Normale ?
+
+- La loi normale est symétrique et ne modélise pas les biais dans les données.
+
+- La Skew-Normale ajoute un paramètre `a` qui permet de capturer l’asymétrie :
+
+  - Si `a = 0`, la distribution est simplement normale.
+  
+  - Si `$a > 0$`, la distribution est étalée à droite (comme ici).
+  
+  - Si `$a < 0$`, elle est étalée à gauche.
+
+\esp
+
+
+Interprétation du graphique :
+
+- Le pic se situe légèrement à gauche de 0, mais la queue droite est plus étendue.
+
+- Cela reflète un phénomène asymétrique dans les données, où les valeurs plus élevées sont plus dispersées que les valeurs faibles.
+
+\esp
+
+
+Application au projet `housing` : des variables comme :
+
+- `median\_income` (revenu médian),
+
+- `median\_house\_value` (valeur médiane des maisons),
+
+- ou même les distances géographiques,
+
+peuvent suivre une distribution asymétrique.  
+
+
+\esp
+
+
+Utiliser une loi Skew-Normale dans les modèles bayésiens permet :
+
+- d’ajuster la densité aux données réelles,
+
+- d’éviter les hypothèses trop fortes de normalité,
+
+- et d’améliorer la précision des prédictions.
+
+La Skew-Normale est donc un outil puissant quand les données ne sont pas parfaitement symétriques.
+
+
+	\clearpage
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{binning2}
+		\caption{Discretisation de la variable ``median\_income" en 3 groupes de niveaux : faible (moins de 10)/moyen (entre 10 et 15)/élevé (au-dessus de 15)}
+		\label{fig:88}
+	\end{figure}
+
+Effet du binning sur la variable `median\_income`
+
+Ce graphique montre comment la distribution des classes de prix de logements (`Faible`, `Moyen`, `Élevé`) varie selon les tranches de revenu médian (`Bas`, `Moyen`, `Élevé`), obtenues par binning (discrétisation en 3 intervalles).
+
+\esp
+
+
+Interprétation du graphique :
+
+- La majorité des logements avec un revenu bas sont associés à une valeur faible ou moyenne.
+
+- La catégorie élevée de revenu médian est très rare dans l’échantillon (seulement quelques dizaines de cas).
+
+- La catégorie revenu médian moyen présente une forte proportion de logements chers, ce qui peut signaler une transition économique localisée dans certains quartiers.
+
+\esp
+
+
+Intérêt du binning :
+
+- Le binning permet de transformer une variable continue (`median\_income`) en une variable catégorielle,
+
+- Cela facilite les analyses croisées et la visualisation des relations non linéaires entre variables,
+
+- Utile pour des modèles de classification ou pour interpréter des effets dans des modèles bayésiens ou logistiques.
+
+\esp
+
+
+Application potentielle : cette approche est précieuse pour :
+
+- identifier des seuils de segmentation pertinents (par exemple : bas revenu $<$ X),
+
+- visualiser l’effet de facteurs économiques sur les prix de l’immobilier,
+
+- et préparer les données pour des modèles supervisés, notamment avec modèles à variables discrètes (Naive Bayes, arbres, etc.).
+
+\clearpage
+
+\subsection{Les aboutissants de l'étude 2}
+
+\esp
+
+
+Les trois meilleurs modèles sont 
+
+(1) les réseaux de neurones, 
+
+(2) le bayésien naïf
+
+(3) la méthode SIRUS : accuracy $76\%$
+
+\esp
+
+Le bayésien-markovien n'est pas très performant : accuracy $32\%$
+
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{Class3}
+		\caption{Classement des modèles selon l'accuracy}
+		\label{fig:31}
+	\end{figure}	
+	
+	
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=10cm]{ConfMark2}
+			\caption{Matrice de confusion du modèle bayésien-markovien}
+		\label{fig:95}
+	\end{figure}
+
+
+
+\clearpage
+
+\esp
+
+\esp
+
+
+\esp
+
+
+\esp
+
+
+\esp
+
+
+\esp
+
+
+\esp
+
+
+\esp
+
+\begin{center}
+{\LARGE {\sc Annexe Méthodologique sur les méthode KNN, régressions linéaire et logistique, classification binaire}}
+\end{center}
+
+\clearpage
+
+\section[Annexes]{ANNEXES : Lignes de code du projet et questions méthodologiques des algorithmes KNN et logistiques}\esp
+
+
+On s'appuie sur l'ouvrage de Burger et la base de données intégrée au logiciel R.
+
+\subsection{Les questions méthodologiques de l'algorithmes KNN}\esp
+
+\esp
+
+\RED{
+\fbox{
+    \begin{minipage}{0.8\textwidth}
+ {\bf L'algorithme des ``$k$ plus proches voisins" ({\it $k$ Nearest Neighbors}, KNN) réalise un apprentissage automatique qualifié de ``supervisé".\\
+- Il s'agit d'abord de classifier des données de manière artificielle. \\
+- Le programme déterminera ensuite à quelle classe appartiendra une nouvelle donnée, en s'appuyant sur des données déjà affectées en classes.}
+\end{minipage}
+}
+}
+
+\esp
+
+\esp
+
+{\bf Le problème de ``{\it recherche des $k$ plus proches voisins}" consiste à trouver dans un ensemble de points les $k$ plus proches d'un point à identifier (intuitivement comme leur ``centre")}.
+
+\esp
+
+{\bf La méthode des ``{\it $k$ plus proches voisins}" en {\it apprentissage automatique supervisé} suppose la résolution algorithmique de ce problème}.
+
+\esp
+
+\esp
+
+\fbox{
+    \begin{minipage}{0.8\textwidth}
+{\bf Les étapes de la méthode} :
+\begin{enumerate}
+\item on part d'un ensemble de données déjà classifiées ; on choisit une distance $d$ ; on fixe (avec discussion) un nombre entier $k$ ;
+\item l'algorithme KNN calcule la distance entre l'ensemble des données classifiées et une nouvelle entrée ; 
+\item l'algorithme extrait ensuite les $k$ données classifiées qui ont la plus petite distance à la nouvelle entrée ;
+\item l'algorithme affecte la nouvelle entrée à une des classes en cherchant celle majoritaire parmi les $k$ données identifiée.
+\end{enumerate}
+\end{minipage}
+}
+
+\esp
+
+\esp
+
+\esp
+
+\fbox{
+    \begin{minipage}{0.8\textwidth}
+{\bf Les emplois de la méthode} :
+\begin{itemize}
+\item le clustering,
+\item la prévision en séries temporelles ou panels,
+\item la reconnaissance de formes,
+\item la compression des données pour réduire un ensemble de données informationnelles
+\end{itemize}
+\end{minipage}
+}
+
+\esp
+
+D'autres méthodes sont naturellement aptes à traiter ces questions\footnote{Par exemple, on peut compresser des données avec l'analyse en ondelettes.} ; la méthode KPP a l'avantage de la simplicité.
+
+\esp
+
+\clearpage
+\subsubsection{La méthode KNN}\esp
+
+\subsubsection{La fonction distance et la classification}\esp
+
+On dispose de $n$ points dans un espace métrique $E$ de dimension finie $m$ (identifié, par isomorphie, à $\reel^m$) ; on fixe un entier $k<n$ ; on recherche $k$ points les plus proches d'un point $x$ qui devra être lui aussi identifié. On utilisera la distance euclidienne.
+
+
+
+\clearpage
+
+\paragraph{Un exercice de classification}\esp
+
+\label{Ill1}
+
+On dispose de points $\{A\ecc B\ecc C\ecc ... \ecc M\ecc N\}$ de  $\reel^2$  à classer (on ne peut représenter graphiquement que dans $\reel^2$).
+
+
+\esp
+
+
+Par exemple : on pourrait se proposer de classer les points suivants d'une base de données :
+$$
+\begin{tabular}{ | c | c | c | c | c | c | c | c | c | c | c | c | c | c | }
+\hline
+A&B&C&D&E&F&G&H&I&J&K&L&M&N\cr
+\hline\hline
+5&5&6&2&3&1&4&1&2&2&3&4&7&4\cr
+\hline
+4&3&2&2&3&1&1&3&4&1&1&2&3&5\cr
+\hline
+\end{tabular}
+$$
+
+
+\esp
+
+On se rapporte à un cluster de taille $k=3$.
+
+\esp
+
+{\bf Etape 1} : on suppose que les points $\{A\ecc B\ecc C\ecc D\ecc E\ecc F\ecc G\}$ ont déjà été classés en $\triangle$ ou $\otimes$.
+
+\esp
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=18cm]{Class1}
+	\caption{Espace de dimension $2$, choix $k=3$ : {\bf Etape 1} : Classification initiale $\{\otimes\ec \triangle\}$ des points $\{A\ecc B\ecc C\ecc D\ecc E\ecc F\ecc G\}$}
+	\label{fig:Class1}
+	\end{figure}
+	\clearpage
+{\bf Etape 2} : On veut encore classer $\{H\ecc J\ecc K\ecc L\}$ dans cet ordre :
+
+\esp
+
+	\begin{description}
+\item[-] On veut classer le point $H$ : les 3 points les plus proches déjà classés sont  $\{D\ecc E\ecc F\}$ : on lui attribue un $\triangle$.
+\item[-] On veut classer le point $J$ : les 3 points les plus proches déjà classés sont  $\{D\ecc F\ecc G\}$ : on lui attribue un $\triangle$.
+\item[-] On veut classer le point $K$ : les 3 points les plus proches déjà classés sont  $\{D\ecc G\ecc J\}$ : on lui attribue un $\triangle$.
+\item[-] On veut classer le point $L$ : les 3 points les plus proches déjà classés sont  $\{B\ecc G\ecc E\}$ : on lui attribue un $\otimes$.
+\end{description}
+
+\esp
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=18cm]{Class2}
+	\caption{Espace de dimension $2$, choix $k=3$ : {\bf Etape 2} : Classification $\{\otimes\ec \triangle\}$ des points $\{A\ecc B\ecc C\ecc D\ecc E\ecc F\ecc G\ecc H\ecc J\ecc K\}$}
+	\label{fig:Class2}
+	\end{figure}
+
+
+	
+	\clearpage
+	
+	{\bf Etape 3} : On veut enfin classer $\{M\ecc N\ecc I\}$ dans cet ordre :
+
+\esp
+
+		\begin{description}
+\item[-] On veut classer le point $M$ : les 3 points les plus proches déjà classés sont  $\{A\ecc B\ecc C\}$ : on lui attribue un $\otimes$.
+\item[-] On veut classer le point $N$ : les 3 points les plus proches déjà classés sont  $\{A\ecc B\ecc E\}$ : on lui attribue un $\triangle$.
+\item[-] On veut classer le point $I$ : les 3 points les plus proches déjà classés sont  $\{H\ecc E\ecc D\}$ : on lui attribue un $\triangle$.
+
+\end{description}
+
+\esp
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=18cm]{Class3}
+	\caption{Espace de dimension $2$, choix $k=3$ : {\bf Etape 3} : Classification $\{\otimes\ec \triangle\}$ des points $\{A\ecc B\ecc C\ecc D\ecc E\ecc F\ecc G\ecc H\ecc J\ecc K\}$}
+	\label{fig:Class3}
+	\end{figure}
+
+\esp
+
+	\RED{\underline{\bf Attention}} : Si on avait commencé à l'{\bf Etape 2} par le point N : les 3 points les plus proches déjà classés étant  alors $\{A\ecc B\ecc E\}$ : on lui aurait attribué un $\otimes$.
+	
+	\esp
+	
+	\RED{\sc L'ordre de prise en compte des points dans la classification affecte leur répartition dans les classes}.
+
+
+\clearpage
+\paragraph{L'affectation d'un nouvel élément à des classes constituées}\esp
+
+On ajoute un élément
+
+\esp
+
+- pour compléter progressivement la classification des données disponibles
+
+\esp
+
+- pour classer un élément nouveau : dans l'exercice un nouveau client.
+
+\clearpage
+\subsubsection{Les distances}\esp
+
+On se rapporte à 3 sortes de distances :
+
+\esp
+
+\fbox{
+    \begin{minipage}{1\textwidth}
+\begin{enumerate}
+\item \RED{{\bf distance euclidienne} : $\DE{\sqrt{\sum_{i=1}^n (x_i-y_i)^2}}$}
+
+\item  \RED{{\bf distance Manhattan} : $\DE{\sqrt{\sum_{i=1}^n \vert x_i-y_i\vert }}$}
+
+
+\item  \RED{{\bf distance de Minkowski} : $\DE{\sqrt[p]{\sum_{i=1}^n \vert x_i-y_i \vert^p}}$ qui conjugue les deux autres métriques}.
+
+\end{enumerate}
+\end{minipage}}
+
+
+\esp
+
+\esp
+
+On rappelle les normes les plus usitées dans $\reel^2$ (généralisables à $\reel^n$) : les distances entre deux vecteurs de $\reel^2$ en seront les racines carrées
+
+\esp
+
+\begin{enumerate}
+\item {\bf norme ``euclidienne" et distance ``euclidienne"} : 
+
+\esp
+
+. Dans $\reel$ on pose la norme \dfm{\DE{
+N_1(x)=\sqrt{x^2}=\vert x\vert}}\ffm
+
+\esp
+
+La distance entre $x$ et $y$ sera 
+\dfm{\DE{d_1(x\ecc y)=\sqrt{(x-y)^2}=\vert x-y\vert}}\ffm
+
+\esp
+
+. Dans $\reel^2$, avec $x=(x_1\ecc x_2)$ on pose la norme \dfm{\DE{
+N_1(x)\equiv N_1(x_1\ecc x_2)\equiv \sqrt{x_1^2 + x_2^2}}}\ffm
+
+\esp
+
+La distance entre $x=(x_1\ecc x_2)$ et $y=(y_1\ecc y_2)$ sera 
+\dfm{\DE{
+d_1(x\ecc y)=\sqrt{(x_1-y_1)^2+(x_2-y_2)^2}
+}}\ffm
+
+\esp
+
+\item {\bf norme ``somme" et distance ``somme"} (ou Manhattan)  : 
+
+\esp
+
+Dans $\reel^2$, avec $x=(x_1\ecc x_2)$ on pose la norme
+\dfm{\DE{
+N_2(x)\equiv N_2(x_1\ecc x_2)\equiv \vert x_1\vert  + \vert x_2\vert
+}}\ffm
+
+\esp
+
+La distance entre $x=(x_1\ecc x_2)$ et $y=(y_1\ecc y_2)$ sera 
+\dfm{\DE{
+d_2(x\ecc y)\equiv \sqrt{\vert x_1 - y_1\vert  + \vert x_2-y_2\vert}
+}}\ffm
+
+\esp
+
+\item {\bf norme ``sup" et distance ``sup"}  : 
+
+\esp
+
+Dans $\reel^2$, avec $x=(x_1\ecc x_2)$ on pose la norme
+
+\dfm{\DE{
+N_3(x)\equiv N_3(x_1\ecc x_2)\equiv \sup (\vert x_1\vert  \ecc \vert x_2\vert)
+}}\ffm
+
+\esp
+
+La distance entre $x=(x_1\ecc x_2)$ et $y=(y_1\ecc y_2)$ sera 
+\dfm{\DE{
+d_3(x)\equiv \sqrt{\sup (\vert x_1-y_1\vert  \ecc \vert x_2-y_2\vert)}
+}}\ffm
+
+\esp
+
+\esp
+
+\esp
+
+
+Ces normes entretiennent les relations suivantes : 
+\dfm{\DE{
+N_3(x) \leq N_1(x)\leq N_2(x)\leq 2\, N_3(x)
+}}\ffm
+\end{enumerate}
+
+\clearpage
+\underline{Illustration} : trois normes dans $\reel^2$ : $\{x\; / \; N_i(x)=1\}$ avec $N_i(x)\equiv N_i(x_1\ecc x_2)$ pour $i\in \{1\ecc 2\ecc 3\}$ : 
+
+- la norme ``euclidienne" reportée en \RED{rouge}, 
+
+- la norme ``Manhattan" reportée en \GREEN{vert} 
+
+- la norme ``sup" reportée en  {noir}.
+
+\esp
+
+On représente, sur le graphique \ref{fig:NormesR2}, les couples $(x_1\ecc x_2)$ auxquels chacune donne une norme égale à $1$.
+
+\esp
+
+\esp
+
+
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=15cm]{Normes3N}
+		\caption[Somme]{Trois Normes unitaires dans $\reel^2$ : $\{x\equiv (x_1\ecc x_2)\; / \; N(x) = 1\}$}
+		\label{fig:NormesR2}
+	\end{figure}
+
+\esp
+
+\clearpage
+Sur le graphique \ref{fig:DM1}, on a reporté la norme euclidienne et la norme de Manhattan
+
+\esp
+
+La {\bf norme euclidienne} est reportée en \RED{rouge} : l'hypoténuse du triangle $AMB$
+
+\esp
+
+La {\bf norme de Manhattan} est reportée en \GREEN{vert}, \BLUE{bleu} et  {noir} : $\DE{N_2(x)\equiv N_2(x_1\ecc x_2)\equiv \vert x_1\vert  + \vert x_2\vert}$ est associée à la distance
+$$d_2(A\ecc B)\equiv \sqrt{\sum_{i=1}^n \vert x_i - y_i\vert  }$$
+
+On peut aller de A à B en passant par les points $C\ecc D\ecc E\ecc F \ecc G \ecc H\ecc I$ (trajet en noir), ou par le point $M$ (trajet en vert), ou par les points $J\ecc K\ecc L$ (trajet en violet) ... qui correspondraient aux rues d'une ville (Manhattan ou autre).
+
+Tous ces trajets donnent la même norme.
+
+\esp
+
+La {\bf norme sup} est reportée en  {noir}
+
+\esp
+
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=15cm]{DM1}
+		\caption[Somme]{La Norme Euclidienne et la Norme de Manhattan dans $\reel^2$}
+		\label{fig:DM1}
+	\end{figure}
+
+
+
+
+\clearpage
+
+\subsubsection{La classification par la méthode KNN, selon le livre de Scott V. BURGER}\esp
+
+Livre de Burger, page 188
+
+\esp
+
+On a une base de données pour des vélos : elle contient 5 caractéristiques pour 10 modèles testés.
+
+On a les caractéristiques préférés par l'auteur du tri.
+
+Il s'agit de savoir quel modèle lui conviendrait le mieux ?
+
+\subsubsection{L'analyse des données avec la fonction distance}\esp
+
+
+
+$$
+\begin{tabular}{ | c |  | c | c | c | c | c | }
+\hline
+Vélo & $m_1$ & $m_2$ & $m_3$ & $m_4$ & $m_5$\\
+\hline\hline
+Mes préférences & $25$ & $30$ & $11.2$ & $12$ & $7$\\
+\hline
+V1 & $27$ & $34$ & $7$ & $12$ & $8$\\
+... & ... & ... & ... & ... & ...\\
+V10 & $27$ & $30$ & $12$ & $17$ & $9$\\
+\hline
+\end{tabular}
+$$
+
+\esp
+
+\begin{enumerate}
+\item On normalise ces données en remplaçant chacune par son rapport au total de sa colonne
+
+$$
+\begin{tabular}{ | c |  | c | c | c | c | c | }
+\hline
+Vélo & $m_1$ & $m_2$ & $m_3$ & $m_4$ & $m_5$\\
+\hline\hline
+Mes préférences & $0.0954$ & $0.1145$ & $0.0427$ & $0.0458$ & $0.0267$\\
+\hline
+V1 & $0.1031$ & $0.1298$ & $0.0267$ & $0.0458$ & $0.0305$\\
+... & ... & ... & ... & ... & ...\\
+V10 & $0.1031$ & $0.1145$ & $0.0458$ & $0.0649$ & $0.0344$\\
+\hline
+Total & $1$ & $1$ & $1$ & $1$ & $1$\\
+\hline
+\end{tabular}
+$$
+
+\esp
+
+\item On calcule la {\bf norme euclidienne} des caractéristiques de chaque vélo : $\hbox{ajustement}\equiv \sqrt{m_1^2 + ... + m_5^2}$
+
+$$
+\begin{tabular}{ | c |  | c | c | c | c | c || c | }
+\hline
+Vélo & $m_1$ & $m_2$ & $m_3$ & $m_4$ & $m_5$&ajustement\\
+\hline\hline
+Mes préférences & $0.0954$ & $0.1145$ & $0.0427$ & $0.0458$ & $0.0267$&$0.1639$\\
+\hline
+V1 & $0.1031$ & $0.1298$ & $0.0267$ & $0.0458$ & $0.0305$&$0.01766$\\
+... & ... & ... & ... & ... & ...&\\
+V10 & $0.1031$ & $0.1145$ & $0.0458$ & $0.0649$ & $0.0344$&$0.01767$\\
+\hline
+Total & $1$ & $1$ & $1$ & $1$ & $1$&\\
+\hline
+\end{tabular}
+$$
+
+\esp
+
+\item On calcule l'écart de cet ajustement à ``Vélo"
+$$
+\begin{tabular}{ | c |  | c | c | c | c | c || c || c|}
+\hline
+Vélo & $m_1$ & $m_2$ & $m_3$ & $m_4$ & $m_5$&ajustement&distance\\
+\hline\hline
+Mes préférences & $0.0954$ & $0.1145$ & $0.0427$ & $0.0458$ & $0.0267$&$0.1639$&$0$\\
+\hline
+V1 & $0.1031$ & $0.1298$ & $0.0267$ & $0.0458$ & $0.0305$&$0.01766$&0.0127\\
+... & ... & ... & ... & ... & ...&&\\
+V7 & $0.0954$ & $0.1183$ & $0.0382$ & $0.0458$ & $0.0305$&$0.01661$&0.0022\\
+... & ... & ... & ... & ... & ...&&\\
+V10 & $0.1031$ & $0.1145$ & $0.0458$ & $0.0649$ & $0.0344$&$0.01767$&$0.0128$\\
+\hline
+Total & $1$ & $1$ & $1$ & $1$ & $1$&\\
+\hline
+\end{tabular}
+$$
+
+
+\item Le vélo se rapprochant le plus de la ligne de bas ``Vélo" (à ``distance" minimale) serait le plus proche voisin.
+
+Il s'agit de ``V7".
+
+\esp
+
+\item On peut trouver de même les $k$ plus proches voisins.
+
+Pour $k=3$, il s'agit de ``V7" (distance = 0.0022), ``V6" (distance = 0.0101) et ``V1" (distance = 0.0127) ou ``V2" (distance = 0.0127) .
+
+\end{enumerate}
+
+\esp
+
+\clearpage
+\subsubsection{L'algorithme donnant les $k$ plus proches voisins}\esp
+
+On revient à la base de données ``mtcars".
+
+\esp
+
+En ne considérant que les 3 premières caractéristiques (donc ``mpg", ``cyl" et ``disp"), on se rapporte à la base de données réduite :
+\begin{verbatim}
+knn.ex <- head(mtcars[ , 1 : 3 ])
+knn.ex
+
+##                               mpg       cyl         disp
+## Mazda RX4                     21.0       6          160
+## Mazda RX4 Wag                 21.0       6          160
+## Datsun 710                    22.8       4          108
+## Hornet 4 Drive                21.4       6          258
+## Hornet Sportabout             18.7       8          360
+## Valiant                       18.1       6          225
+\end{verbatim}
+
+\esp
+
+Si on veut classer \underline{par rapport à la voiture ``Valiant"} les autres voitures, \RED{\bf sur la base de la caractéristique ``mpg"}, il faut mesurer la distance euclidienne à cette voiture de toutes les autres caractéristiques.
+
+Par exemple, pour la voiture Datsun 70
+\begin{verbatim}
+##                               mpg       cyl         disp
+## Valiant                       18.1       6          225
+## Datsun 710                    22.8       4          108
+\end{verbatim}
+la distance correspondrait à $\DE{distance=\sqrt{(4-6)^2 + (108-225)^2}= 117.0171}$ :
+\begin{verbatim}
+##                               mpg       cyl         disp     distance
+## Valiant                       18.1       6          225      0
+## Datsun 710                    22.8       4          108      117.0171
+\end{verbatim}
+
+ce qui donnera pour tous les modèles
+
+\begin{verbatim}
+##                               mpg       cyl         disp     distance
+## Mazda RX4                     21.0       6          160      65.0000
+## Mazda RX4 Wag                 21.0       6          160      65.0000
+## Datsun 710                    22.8       4          108      117.0171
+## Hornet 4 Drive                21.4       6          258      33.0000
+## Hornet Sportabout             18.7       8          360      135.0148
+## Valiant                       18.1       6          225      0.0000
+\end{verbatim}
+
+\clearpage
+
+La commande R qui le permet sera
+\begin{verbatim}
+knn.ex$distance <- sqrt( ( knn.ex$cyl - 6)^2 + (knn.ex$disp - 225)^2 )
+knn.ex[order(knn.ex[ , 4 ] ) ,  ]
+
+##                               mpg       cyl         disp     distance
+## Valiant                       18.1       6          225      0.0000
+## Hornet 4 Drive                21.4       6          258      33.0000
+## Mazda RX4                     21.0       6          160      65.0000
+## Mazda RX4 Wag                 21.0       6          160      65.0000
+## Datsun 710                    22.8       4          108      117.0171
+## Hornet Sportabout             18.7       8          360      135.0148
+\end{verbatim}
+et on a le classement par ``plus courtes distances".
+
+\esp
+
+
+\clearpage
+
+\subsection{Les questions méthodologiques de la régression logistique}\esp
+
+D'après le livre 
+
+Scott V. Burger (2018) : Machine Learning avec R - e. First Interactive
+
+\esp
+
+\subsubsection{Le traitement des données}\esp
+
+Livre de Burger, page 2
+
+\esp
+
+Le programme R utilisé dans le livre - qui est aussi celui avec lequel on travaille - contient une \RED{\bf base de données} nommée  ``mtcars".
+
+\begin{enumerate}
+
+\item On la charge et on la présente avec la commande
+\begin{verbatim}
+data(mtcars)
+summary(mtcars)
+head(mtcars)
+\end{verbatim}
+
+\esp
+
+Elle contient 11 caractéristiques de véhicules (11 colonnes) et leurs mesures pour 32 véhicules (32 lignes).
+
+\esp
+
+\RED{\bf . Caractéristiques} : miles par gallon (mpg)/nombre de cylindres du moteur (cyl)/cylindrée (disp)/puissance (hp)/rapport de l'essieu arrière (drat)/poids du véhicule (wt)/temps pour parcourir un quart de mile (qsec)/moteur en V ou en ligne (vs)/transmission automatique ou manuelle (am)/nombre de vitesses (gear)/nombre de carburateurs (carb).
+
+\esp
+
+\RED{\bf . Véhicules} : Mazda RX4/Mazda RX4 Wag/Datsun710/Hornet 4 Drive/Hornet Sportabout/Valian/ ... / Volvo 142E.
+
+\esp
+
+\item On peut tracer des boites présentant graphiquement les données par couples, pour les 7 premières caractéristiques, avec la commande
+\begin{verbatim}
+pairs(mtcars[1:7], lower.panel = NULL)
+\end{verbatim}
+
+\esp
+
+\item Si on s'attache à l'une d'elle, par exemple la boite ayant en abscisse ``wt" et en ordonnée ``mpg",  on peut reporter  ses 32 points  avec la commande
+\begin{verbatim}
+plot(y = (mtcars$mpg, x = mtcars$wt , xlab = "Poids de la voiture", 
+                ylab = "Rendement en miles par Gallon")
+\end{verbatim}
+
+\esp
+
+\item On peut régresser ``$y\equiv mpg$" sur ``$x\equiv wt$" avec la commande
+\begin{verbatim}
+mt.model <- lm(formula = mpg ~ wt , data = mtcars)
+coef(mt.model)[2]
+##	wt	                		 (Réponse)
+##	-5.344472		          (Réponse)
+
+coeff(mt.model)[1]
+##(Intercept)                 	(Réponse)
+##	37.28513                	(Réponse)
+\end{verbatim}
+ce qui correspond à l'équation
+  \RED{$\quad
+mpg = 5.344\, wt + 37.285
+$}
+\end{enumerate}
+
+\subsubsection{La régression linéaire}\esp
+
+\paragraph{La régression linéaire univariée : forme  $y = b + m_1\, x_1$}\esp
+
+Livre de Burger, page 76
+
+\esp
+
+On peut régresser ``$y\equiv mpg$" sur ``$x\equiv disp$" avec la commande
+\begin{verbatim}
+mt.model <- lm(mpg ~ disp, data = mtcars)
+
+plot(y = mtcars$mpg , x = mtcars$disp , xlab = "cylindrée (disp)" ,
+	ylab = "rendement (mpg)" , 
+	main = "Rendement énergétique")
+	
+abline(a = coef(model{[1]) , b = coef(model)[2] , lty = 2
+\end{verbatim}
+
+Le programme donne les coefficients et les statistiques de la régression (à étudier) ; il trace le graphique.
+
+\paragraph{La régression linéaire multivariée : forme  $y = b + m_1\, x_1 + m_2\, x_2 + m_3\, x_3+ ...$}\esp
+
+Livre de Burger, page 79
+
+\esp
+
+On peut régresser ``$y\equiv mpg$" sur ``$x_1\equiv disp$" et ``$x_2\equiv wt$" avec la commande
+\begin{verbatim}
+lm.wt <- lm(mpg ~ disp + wt , data = mtcars)
+summary(lm.wt)
+\end{verbatim}
+
+\esp
+
+On peut régresser ``$y\equiv mpg$" sur ``$x_1\equiv disp$" , ``$x_2\equiv wt$"  et  ``$x_3\equiv cyl$"  avec la commande
+\begin{verbatim}
+lm.cyl <- lm(mpg ~ disp + wt + cyl , data = mtcars)
+summary(lm.cyl)
+\end{verbatim}
+
+\esp
+
+Au vu des résultats, défavorables à la considération de la variable explicative ``disp", on peut l'exclure avec la commande
+\begin{verbatim}
+lm.cyl.wt <- lm(mpg ~  wt + cyl , data = mtcars)
+summary(lm.cyl.wt)
+\end{verbatim}
+
+\esp
+
+On peut régresser sur toutes les variables explicatives avec la commande
+\begin{verbatim}
+lm.all <- lm(mpg ~  .  , data = mtcars)
+summary(lm.all)
+\end{verbatim}
+
+On obtiendrait
+\begin{eqnarray*}
+mpg &=& 12.3 - 0.11 \, \hbox{\it cyl} + 0.01  \, disp - 0.02  \, hp + 0.79  \, drat - 3.72  \, wt + 0.82  \, qsec + 0.31  \, vs + 2.42  \, am \\
+&& + 0.66  \, gear - 0.2  \, carb
+\end{eqnarray*}
+
+
+\esp
+
+Mais on peut ``régulariser" pour réduire l'importance (le coefficient) des caractéristiques s'étant révélées peu importantes
+
+
+% les lignes de codes suivantes ne marchent pas
+% library(lasso2)
+% lm.lasso <- l1ce(mpg ~  .  , data = mtcars)
+% summary(lm.lasso)$coefficients
+
+% on les remplace par
+\begin{verbatim}
+options(repos = c(CRAN = "https://cran.rstudio.com"))
+install.packages("glmnet")
+library(glmnet)
+
+x <-  as.matrix(mtcars[ , - which(names(mtcars) == "mpg")])     # variables explicatives
+y <- mtcars$mpg     # variable-cible
+
+lasso_model <-  glmnet(x , y , alpha = 1)   #  "alpha=1" indique l'utilisation de "lasso"
+print(lasso_model) 		# pour afficher le modèle
+
+cv_lasso <-  cv.glmnet(x , y , alpha=1)
+best_lambda <- cv_lasso$lambda.min	# pour avoir le "lambda" optimal
+coeff(cv_lasso , s = best_lambda)	# coefficients avec le meilleur "lambda"
+\end{verbatim}
+
+\esp
+
+
+On obtiendrait
+\begin{eqnarray*}
+mpg &=& 36.02 - 0.86 \, \hbox{\it cyl} + 0.0  \, disp - 0.014  \, hp + 0.6  \, drat - 2.69  \, wt + 0.0  \, qsec + 0.0  \, vs + 0.45  \, am \\
+&& + 0.0  \, gear - 0.095  \, carb
+\end{eqnarray*}
+
+\esp
+
+
+
+On peut relancer cette procédure.
+
+
+
+\clearpage
+\subsubsection{La régression logistique}\esp
+
+Livre de Burger, page 96
+
+\esp
+
+
+Au lieu de régresser sur un modèle linéaire $y = b + m_1\, x_1$ on peut envisager $y = b + m_1\, x_1^2$ ou $y = b + m_1\, x_1^n+ m_2\, x_2^m + ...$ etc.
+
+\esp
+
+On peut utiliser la fonction ``logistique" ou fonction ``sigmoïde" :
+$$
+x\longmapsto h(x) = {1\over {1+e^{-x}}}
+$$
+On aura
+$$
+h(-1) = 0.269 \ecc h(0)=0.5  \ecc h(1) =0.731 \ecc h(2) =0.8808
+$$
+
+\begin{figure}[h]
+		\centering
+		\includegraphics[width=15cm]{logi1}
+		\caption[legende courte]{La fonction logistique}
+		\label{fig:logi1}
+	\end{figure}
+
+L'{\bf interprétation} serait : une tumeur de taille 1 cm aurait une probabilité $h(1)=0.731\equiv 73.1\%$ d'être cancéreuse.
+
+Difficile à admettre
+
+\esp
+
+On peut tracer la fonction $h(x)$  avec R :
+\begin{verbatim}
+e <- exp(1) 	[simple définition de l'exponentielle]
+curve(1/(1+e^-x)  ,  -10 , 10 , main = "la fonction Sigmoïde"  ,
+	xlab = "Entrée"  ,  ylab = "Probabilité")
+ \end{verbatim}
+
+Son intégrale est $\quad \DE{\int {1\over {1+e^{-x}}} \; dx = \log(e^{-x}+1)+x}\quad $ avec, par exemple,
+$$\int_{-10}^{+10} {1\over {1+e^{-x}}} \; dx = 10
+\ecc 
+\int_{-20}^{+20} {1\over {1+e^{-x}}} \; dx = 20
+\ecc
+\int_{0}^{+10} {1\over {1+e^{-x}}} \; dx = 9.307
+$$
+donc il ne s'agit pas d'une densité de probabilité.
+
+\esp
+
+De plus on veut classer, donc il faut une sortie en ``0" et ``1".
+
+\esp
+
+On adapte le raisonnement au cas de figure de l'identification d'une tumeur bénine/maline
+
+\begin{verbatim}
+data <- data.frame(tumor.size <- c(1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , 10) ,
+	malignant <- c(0 , 0 , 0 , 0 , 1 , 1 , 1 , 1 , 1 , 1)
+	
+tumor.lm <- lm(malignant ~tumor.size , data = data)
+
+plot(y = data$malignant , x = data$tumor.size , 
+	main = "Malignité de la tumeur selon la taille"
+	ylab = "Type (0 = bénin , 1 = cancéreux)" , xlab = "Taille de la tumeur")
+	
+abline(a = coeff(tumor.lm[1]) , b = coeff(tumor.lm[]2))
+coeff(tumor.lm)
+
+## (Intercep)	tumor.size
+## 0.2038		0.0609
+
+summary(tumor.lm)$r.squared
+
+## [1].  0.40635
+ \end{verbatim}
+
+
+
+\clearpage
+
+On introduit une ``{\sc Frontière de Décision}" : ce qui se trouve à gauche sera classé X et ce qui se trouve à droite sera classé Y
+
+
+
+\RED{Cette frontière sera donnée par la {\sc Régression Logistique}}.
+	
+\esp
+
+
+Dans ce problème, on n'a qu'une seule variable à prendre en compte pour classifier, la taille de la tumeur.
+
+\esp
+
+
+\RED{Les données suggèrent qu'une valeur raisonnable de $\theta_0$ serait $-4.5$}.
+
+\esp
+
+(1) on va prendre une fonction de forme $g(\hbox{longueur}) = \theta_0 + \theta_1\, \hbox{longueur}$
+\RED{$$g(x) = \theta_0 + \theta_1\, x$$}
+
+(2) on choisit deux poids  \RED{$\theta_0 = -4.5$} et \RED{$\theta_1=1$} 
+
+(3) on va prendre la fonction logistique
+
+(4) on considère donc, in fine, \RED{\begin{equation}s(x) = {1\over {1+e^{-g(x)}}}= {1\over {1+e^{-(\theta_0 + \theta_1\, x)}}} = {1\over {1+e^{-(-4.5+x)}}}
+\label{eq1}
+\end{equation}}
+
+qui donne $$s(1)=0.0293\ecc  ... \ecc s(5)=0.6224\ecc  ... \ecc s(10)=0.9959$$
+\clearpage
+Avec le logiciel R ce calcul donnerait :
+
+\begin{verbatim}
+lengths <- c(1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , 10)
+t1 = -4.5
+t2 = 1
+g = t1 + t2 * lengths
+s = 1 / (1 + e^-g)
+data.frame(lengths , g , s )
+
+## lengths			g			s
+##				1						-3.5			0.029
+##				2						-2.5			0.0758
+
+...
+##				10						5.5			0.996
+\end{verbatim}
+
+Ces résultats mieux mis en forme :
+$$
+\begin{tabular}{| c ||c | c|}
+\hline
+\hbox{longueur}&$g$&$s$\\
+\hline \hline
+1&-3.5&0.029\\
+\hline
+2&-2.5&0.0758\\
+\hline
+3&-1.5&0.1824\\
+\hline
+4&-0.5&0.3775\\
+\hline
+5&0.5&0.6224\\
+\hline
+6&1.5&0.8175\\
+\hline
+7&2.5&0.2941\\
+\hline
+8&3.5&0.9706\\
+\hline
+9&4.5&0.989\\
+\hline
+10&5.5&0.9959\\
+\hline
+\end{tabular}
+$$
+
+L'{\bf interprétation} serait : une tumeur de taille 1 cm aurait une probabilité $h(1)=0.0293\equiv 2.93\%$ d'être cancéreuse.
+
+Crédible.
+
+\esp
+
+
+Pour le choix des poids  $\theta_0$ et $\theta_1$
+
+- soit on devrait envisager divers poids en regardant la crédibilité des résultats
+
+- soit utiliser un algorithme.
+
+\esp
+
+On va envisager un algorithme. Il va utiliser les résultats précédents : notamment le fait que $g(1)=-3.5$.
+
+\clearpage
+
+L'algorithme sera
+
+\begin{verbatim}
+plot(y = s , x = lengths , pch = 1 , 
+main = "Entrées de la fonction sigmoïde et estimations des arrondis" ,
+xlab = "Longueurs des tumeurs" , 
+ylab = "Probabilité de classification 1 (cancéreux)")
+
+points(y = round(s) , x = lengths , pch = 3)
+\end{verbatim}
+
+\esp
+
+
+%{\sc Attention} : dans l'exercice de ``{\sc Credit Scoring}" on a la colonne ``{\it Bons/Mauvais emprunteurs} ; elle n'est pas à intégrer au calcul.
+
+\esp
+
+\esp
+
+\RED{\bf Dans cette illustration on est parti d'une sortie déjà connue qui avait mené à poser \underline{a priori} la frontière de décision à $4.5$}.
+
+
+La classification était d'emblée binaire : la tumeur est ``{\it bénine}" ou ``{\it maline}".
+
+
+
+	
+
+
+
+
+\RED{\sc On peut se rapporter à la \underline{distribution des données} pour établir une classification}.
+
+
+\clearpage
+
+\subsection{La classification binaire}\esp
+
+\esp
+
+{\bf On se rapporte à la \underline{distribution des données} pour établir une classification}.
+
+\esp
+
+\subsubsection{La classification}\esp
+
+On prend une base de données de fleurs, ``{\it iris}", qu'on veut identifier en 2 espèces par les mesures de la longueur et de la largeur de leur ``sépale".
+
+\esp
+
+On trace leur graphique
+
+\begin{verbatim}
+plot(iris$sepallength ~ iris$sepalwidth ,
+main = "Iris : Longueur de sépale versus Largeur de sépale" ,
+xlab = "Largeur de sépale" , ylab = "Longueur de sépale")
+\end{verbatim}
+
+\esp
+
+On peut appliquer l'algorithme logistique pour séparer les données en 2 classes.
+
+
+\esp
+
+On utilisera une {\bf régression linéaire généralisée}, donnée par la fonction {\it glm(\; )}, plus souple que la {\bf régression linéaire} donnée par la fonction {\it lm(\; )}
+
+\esp
+
+\begin{verbatim}
+iris.binary <- iris
+iris.binary$binary <- as.numeric(iris[ , 5] == "Iris.setosa")
+
+iris.logistic <- glm(binary ~  sepalwidth + sepallength , data = iris.binary , family = "binomial")
+iris.logistic
+
+
+##
+## Call : glm(formula = binary ~ sepalwidth + sepallength , 
+	 family = "binomial , data = iris.binary")
+##
+## Coefficients :
+## (Intercept)        sepalwidth.      sepallength
+##   437.3	          137.9	             - 163.4
+##
+##   Degrees of Freedom :       149     Total.   (i.e.    NULL) ;      147   Residual
+##  Null Deviance :       191
+## Residual Deviance :          2.7 e-0.8.       AIC :    6
+\end{verbatim}
+
+\esp
+
+Mais le résultat n'est pas convaincant : l'ordonnée à l'origine et les pentes ne sont pas crédibles.
+
+\esp
+
+On reprend une fonction logistique 
+$$
+g(z)={1 \over {1 + e^z}}\qquad \hbox{avec}\qquad 
+z = \theta_0 + \theta_1 \; x_1 + \theta_2\; x_2
+$$
+Le résultat (probabilité) doit appartenir à $[0\ecc 1]$  avec un résultat ``1" si $g(z)\geq 0.5$ : il faut que 
+$$
+0\leq z = \theta_0 + \theta_1 \; x_1 + \theta_2\; x_2
+$$
+$$
+- \theta_0 - \theta_1 \; x_1 \leq \theta_2\; x_2
+$$
+D'où $\DE{x_2 \geq {{-\theta_0} \over {\theta_2}} + {{-\theta_1} \over {\theta_2}}\; x_1 }$, une forme $y=b+m\; x$.
+
+\esp
+
+Par suite, à partir des résultats venant d'être obtenus
+\begin{verbatim}
+## Coefficients :
+## (Intercept) b        sepalwidth x_1      sepallength x_2
+##   437.3	                   137.9	             - 163.4
+\end{verbatim}
+on aura
+$$\hbox{pente} = - {{x_1}\over {x_2}}=-{137.9 \over 163.4} = 0.844$$
+$$\hbox{Intercept} = - {{b}\over {x_2}}=-{437.2 \over 163.4} = 2.675$$
+
+\esp
+
+\esp
+
+Tout ceci peut aussi se faire par l'algorithme suivant :
+\begin{verbatim}
+slope.iris <- coef(iris.logistic)[2] / ( - coef(iris.logistic)[3])
+int.iris <- coef(iris.logistic)[1] / ( - coef(iris.logistic)[3])
+
+slope.iris
+
+## sepalwidth
+## 0.8440837
+
+int.iris
+
+## (Intercept)
+## 2.675531
+\end{verbatim}
+\clearpage
+Et on trace le graphique
+
+\begin{verbatim}
+iris.binary$binary[iris.binary$binary ==0] <- 2
+
+plot(sepallength ~ sepalwidth , data = iris.binary , pch = (binary)
+	main = "Iris : Longueur de sépale versus Largeur de sépale" ,
+	xlab = "largeur de sépale" , ylab = "Longueur de sépale")
+	
+abline(a = int.iris , b = slope.iris)
+\end{verbatim}
+
+La droite de classification correspond à
+$$
+y = b + m\; x = \left (- {{b}\over {x_2}}\right ) + \left ( - {{x_1}\over {x_2}}\right ) \; x 
+= 
+\left (  - {{437.2} \over {163.4}}\right ) + 
+\left (  - {{137.9} \over {163.4}}\right ) \; x = 2.68 + 0.844\; x
+$$
+Toutes les données seront classées selon qu'elles seront au-dessus ou au-dessous de cette droite.
+
+\esp
+
+\subsubsection{La prévision}\esp
+
+
+On dispose d'une nouvelle donnée, $(\bar x_1\ecc \bar x_2)$, qu'il faudra classer.
+
+\esp
+
+\begin{itemize}
+
+\item On porte ce couple sur le graphique et on le situe par rapport à la droite 
+$\quad y = 2.68 + 0.844\; x$ : 
+est-il au-dessous ou au-dessus ?
+
+\esp
+
+\item On calcule la probabilité qu'une donnée $(\bar x_1\ecc \bar x_2)$ soit dans une classe, comme on l'a fait à l'équation (\ref{eq1}), page \pageref{eq1}.
+
+
+\end{itemize}
+
+\subsection{Prévision bayésienne naïve/markovienne}\esp
+
+
+\subsubsection{Prévision non classificatoire des effectifs d'un diplôme}\esp
+
+Avec une information suffisante on pourrait s'en tenir à une simple analyse markovienne dès lors qu'il ne s'agit pas de classifier, mais de probabiliser des prévisions d'effectifs.
+
+\esp
+
+\paragraph{Prévision statistique}\esp
+
+
+Supposons que $100$ étudiants s'inscrivent dans un cursus de licence.
+
+Ils sont tous initialement dans la classe  L1, puis ils peuvent réussir leur examen (probabilité $r1$) et passer en L2, échouer (probabilité $e1$) et recommencer leur année, abandonner (probabilité $1 - r1 - e1$). 
+
+On ne suppose pas de limite aux redoublements.
+
+Mêmes opportunité en L2, puis L3 où on envisage qu'ils puissent être diplomés.
+
+Donc, le processus est à $5$ "états" : L1, L2, L3, D, A.
+
+Nous sommes devant des éventualités dont la matrice serait
+$$
+P=\bordermatrix{
+	&L1&L2&L3&D&A\cr
+	L1&e1&r1&0&0&a1\equiv (1-r1-e1)\cr
+	L2&0&e2&r2&0&a2\equiv(1-r2-e2)\cr
+	L3&0&0&e3&r3&a3\equiv (1-r3-e3)\cr
+	D&0&0&0&1&0\cr
+	A&0&0&0&0&1\cr
+}
+$$
+On adoptera, à des fins d'illustration, le chiffrage suivant :
+$$
+\pmatrix{e1&e2&e3&r1&r2&r3&a1&a2&a3\cr
+	0.4&0.2&0.2&0.3&0.6&0.7&0.3&0.2&0.1\cr
+}
+$$
+d'où
+$$P=\bordermatrix{
+	&L1&L2&L3&D&A\cr
+	L1&0.4&0.3&0&0&0.3\cr
+	L2&0&0.2&0.6&0&0.2\cr
+	L3&0&0&0.2&0.7&0.1\cr
+	D&0&0&0&1&0\cr
+	A&0&0&0&0&1\cr
+}
+\quad \Longleftrightarrow \quad
+P
+=\pmatrix{
+	0.4&0.3&0&0&0.3\cr
+	0&0.2&0.6&0&0.2\cr
+	0&0&0.2&0.7&0.1\cr
+	0&0&0&1&0\cr
+	0&0&0&0&1\cr
+}
+$$
+
+\begin{itemize}
+	\item  {\bf Raisonnements sur les quantités}
+	
+	Si $100$ étudiants s'inscrivent, le vecteur initial des effectifs est donc
+	$$
+	Effectif(0)=\pmatrix{L1&L2&L3&D&A\cr 100&0&0&0&0\cr} 
+	$$
+	Comment anticiper l'évolution des effectifs au fil des années ?
+	
+	On peut traiter cette question dans une perspective markovienne :
+	
+	Vecteur des effectifs espérés en $(t+1)$ :
+	$$\hbox{\bf Vecteur des effectifs espérés en  (t+1)} = P \times \hbox{\bf Vecteur des effectifs en  t}$$
+	
+	Ainsi, un an après, les effectifs espérés seront "probablement" 
+	$$
+	Effectif(1)=Effectif(0)\times P$$
+	$${\hspace{-3cm}
+		Effectif(1)=
+		\pmatrix{100& 0& 0& 0& 0\cr} \times \pmatrix{
+			0.4&0.3&0&0&0.3\cr
+			0&0.2&0.6&0&0.2\cr
+			0&0&0.2&0.7&0.1\cr
+			0&0&0&1&0\cr
+			0&0&0&0&1\cr
+		}} =$$
+	$$= \pmatrix{40& 30& 0& 0& 30\cr} 
+	$$
+	$$
+	Effectif(1)=\pmatrix{L1&L2&L3&D&A\cr 40&30&0&0&30\cr} 
+	$$
+	Deux ans après
+	$${\hspace{-3cm}
+		Effectif(2)=Effectif(1)\times P=Effectif(0)\times P^2}$$
+	$${\hspace{-3cm}Effectif(2)=
+		\pmatrix{40& 0& 30& 0& 30\cr} \times \pmatrix{
+			0.4&0.3&0&0&0.3\cr
+			0&0.2&0.6&0&0.2\cr
+			0&0&0.2&0.7&0.1\cr
+			0&0&0&1&0\cr
+			0&0&0&0&1\cr
+		}} =$$
+	$$= \pmatrix{16&18&18&0&48\cr} 
+	$$
+	$$
+	Effectif(2)=\pmatrix{L1&L2&L3&D&A\cr 16&18&18&0&48\cr} 
+	$$
+	$$
+	Effectif(3)=\pmatrix{L1&L2&L3&D&A\cr 6.4&8.4&14.4&12.6&58.2\cr} 
+	$$
+	$$
+	Effectif(4)=\pmatrix{L1&L2&L3&D&A\cr 2.56&3.6&7.92&22.68&63.24\cr} 
+	$$
+	In fine, il apparaît que moins de $31\%$ des inscrits seraient diplômés :
+	$$
+	Effectif(\infty)=\pmatrix{L1&L2&L3&D&A\cr 0&0&0&30.81&67.19\cr} 
+	$$
+	En termes de proportion on aurait donc après un "grand nombre" d'années
+	$$
+	Effectif(\infty)=\pmatrix{L1&L2&L3&D&A\cr 0&0&0&30.81\%&67.19\%\cr} 
+	$$
+	
+	\item {\bf Raisonnements sur les probabilités des états}
+	
+	On pose comme vecteur de probabilités initiales (celles pour un étudiant quelconque de se trouver dans l'un des états) :
+	$$
+	P(0)=\pmatrix{L1&L2&L3&D&A\cr 1&0&0&0&0\cr} 
+	$$
+	
+	Vecteur des probabilités en $(t+1) = P(t+1) \times P(t)$
+	
+	Un an après, les probabilités deviennent "probablement" 
+	$$
+	P(1)=P(0)\times P$$
+	$$P(1)=
+	\pmatrix{1& 0& 0& 0& 0\cr} \times \pmatrix{
+		0.4&0.3&0&0&0.3\cr
+		0&0.2&0.6&0&0.2\cr
+		0&0&0.2&0.7&0.1\cr
+		0&0&0&1&0\cr
+		0&0&0&0&1\cr
+	} =$$
+$$= \pmatrix{0.4& 0.3& 0& 0& 0.3\cr} 
+	$$
+	
+\end{itemize}
+
+
+On observe que la matrice est une matrice-bloc :
+$$P=\pmatrix{
+	0.4&0.3&0&\vert&0&0.3\cr
+	0&0.2&0.6&\vert&0&0.2\cr
+	0&0&0.2&\vert&0.7&0.1\cr
+	----&----&----&----&----&----\cr
+	0&0&0&\vert&1&0\cr
+	0&0&0&\vert&0&1\cr
+}
+$$
+
+Une forme en $P=\pmatrix{A&B\cr C&D\cr}$  qui donne
+$$P^2=\pmatrix{A&B\cr C&D\cr}\times \pmatrix{A&B\cr C&D\cr}=
+\pmatrix{A^2+B\, C&(A+D)\,B\cr (A+D)\,C&D^2+B\, C\cr}$$
+$$P^3=\pmatrix{C\,\left(B\,D+A\,B\right)+A\,\left(B\,C+A^2\right)&D\,
+	\left(B\,D+A\,B\right)+B\,\left(B\,C+A^2\right)\cr C\,\left(D^2+B\,C
+	\right)+A\,\left(C\,D+A\,C\right)&D\,\left(D^2+B\,C\right)+B\,\left(
+	C\,D+A\,C\right)\cr }$$
+
+et pour $P^4$
+$${\hspace{-3.5cm}\pmatrix{\left(B\,D+A\,B\right)\,\left(C\,D+A\,C\right)+\left(B\,C+
+		A^2\right)^2&\left(B\,D+A\,B\right)\,\left(D^2+B\,C\right)+\left(B\,
+		C+A^2\right)\,\left(B\,D+A\,B\right)\cr \left(C\,D+A\,C\right)\,
+		\left(D^2+B\,C\right)+\left(B\,C+A^2\right)\,\left(C\,D+A\,C\right)&
+		\left(D^2+B\,C\right)^2+\left(B\,D+A\,B\right)\,\left(C\,D+A\,C
+		\right)\cr }}$$
+
+\esp
+
+En factorisant :
+$$P=\pmatrix{A&B\cr C&D\cr}$$
+$$P^2=\pmatrix{B\,C+A^2&B\,\left(D+A\right)\cr C\,\left(D+A\right)&D^2+B
+	\,C\cr }$$
+$$P^3=\pmatrix{B\,C\,D+2\,A\,B\,C+A^3&B\,\left(D^2+A\,D+B\,C+A^2\right)
+	\cr C\,\left(D^2+A\,D+B\,C+A^2\right)&D^3+2\,B\,C\,D+A\,B\,C\cr }$$
+$${\hspace{-3.5cm}P^4=\pmatrix{B\,C\,D^2+2\,A\,B\,C\,D+B^2\,C^2+3\,A^2\,B\,C+A^4&B\,
+		\left(D+A\right)\,\left(D^2+2\,B\,C+A^2\right)\cr C\,\left(D+A
+		\right)\,\left(D^2+2\,B\,C+A^2\right)&D^4+3\,B\,C\,D^2+2\,A\,B\,C\,D
+		+B^2\,C^2+A^2\,B\,C\cr }}$$
+
+\esp
+Mais, ici on a d'une part
+$$P=\pmatrix{A&B\cr 0&D\cr }$$
+$$P^2=\pmatrix{A^2&B\,D+A\,B\cr 0&D^2\cr }$$
+$$P^3=\pmatrix{A^3&D\,\left(B\,D+A\,B\right)+A^2\,B\cr 0&D^3\cr }$$
+$$P^4=\pmatrix{A^4&D^2\,\left(B\,D+A\,B\right)+A^2\,\left(B\,D+A\,B
+	\right)\cr 0&D^4\cr }$$
+et de plus
+$$P=\pmatrix{A&B\cr 0&1\cr }$$
+$$P^2=\pmatrix{A^2&(A+1)\,B\cr 0&1\cr }$$
+$$P^3=\pmatrix{A^3&(A^2+A+1)\; B\cr 0&1\cr }$$
+$$P^4=\pmatrix{A^4&(A^3+A^2+A+1)\; B\cr 0&1\cr }$$
+$$P^5=\pmatrix{A^5&\left(A^4+A^3+A^2+A+1\right)\,B\cr 0&1\cr }$$
+$$P^6=\pmatrix{A^6&\left(A^5+A^4+A^3+A^2+A+1\right)\,B\cr 0&1\cr }$$
+
+\esp
+
+\paragraph{Suite de l'illustration, avec limites aux redoublements}\esp
+
+On envisage qu'un étudiant ne puisse doubler qu'une fois chacune des 3 années d'étude.
+
+On admet aussi que s'il double une année il sera l'année suivante plus performant. {\bf On peut néanmoins conserver le caractère markovien}.
+
+Les états sont dès lors :
+
+\begin{tabular}{c|c||c|c||c|c||c||c}
+	L11&L12&L21&L22&L31&L32&D&A\\
+	\hline
+	première année de L1&seconde année de L12&L21&L22&L31&L32&Diplômé&Abandon\\
+\end{tabular}
+
+\esp
+
+Les probabilités de transition sont données par la matrice
+
+
+$${\hspace{-3cm}
+	P=\bordermatrix{
+		&L11&L12&L21&L22&L31&L32&D&A\cr
+		L11&0&0.4&0.3&0&0&0&0&0.3\cr
+		L12&0&0&0.7&0&0&0&0&0.3\cr
+		L21&0&0&0&0.2&0.6&0&0&0.2\cr
+		L22&0&0&0&0&0.8&0&0&0.2\cr
+		L31&0&0&0&0&0&0.1&0.8&0.1\cr
+		L32&0&0&0&0&0&0&0.9&0.1\cr
+		D&0&0&0&0&0&0&1&0\cr
+		A&0&0&0&0&0&0&0&1\cr
+}	}$$
+	$$\quad \Longleftrightarrow \quad$$
+	$$
+	P
+	=\pmatrix{
+		0&0.4&0.3&0&0&0&0&0.3\cr
+		0&0&0.7&0&0&0&0&0.3\cr
+		0&0&0&0.2&0.6&0&0&0.2\cr
+		0&0&0&0&0.8&0&0&0.2\cr
+		0&0&0&0&0&0.1&0.8&0.1\cr
+		0&0&0&0&0&0&0.9&0.1\cr
+		0&0&0&0&0&0&1&0\cr
+		0&0&0&0&0&0&0&1\cr
+	}
+$$
+
+On va anticiper les nombres de diplômés et d'abandons au fil des 6 années possibles d'études.
+
+\esp
+
+On opère le calcul des puissances de la matrice :
+
+$$P=\pmatrix{0&0.4&0.3&0&0&0&0&0.3\cr 0&0&0.7&0&0&0&0&0.3\cr 0&0&0&0.2&
+	0.6&0&0&0.2\cr 0&0&0&0&0.8&0&0&0.2\cr 0&0&0&0&0&0.1&0.8&0.1\cr 0&0&0
+	&0&0&0&0.9&0.1\cr 0&0&0&0&0&0&1&0\cr 0&0&0&0&0&0&0&1\cr }$$
+$$P^2=\pmatrix{0.0&0.0&0.28&0.06&0.18&0.0&0.0&0.48\cr 0.0&0.0&0.0&0.14&
+	0.42&0.0&0.0&0.44\cr 0.0&0.0&0.0&0.0&0.16&0.06&0.48&0.3\cr 0.0&0.0&
+	0.0&0.0&0.0&0.08&0.64&0.28\cr 0.0&0.0&
+	0.0&0.0&0.0&0.0&0.89&0.11\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.9&0.1\cr 0&
+	0.0&0.0&0.0&0.0&0.0&1.0&0.0\cr 0&0.0&0.0&0.0&0.0&0.0&0.0&1.0\cr }$$
+$$P^3=\pmatrix{0.0&0.0&0.0&0.056&0.216&0.018&0.144&0.566
+	\cr 0.0&0.0&0.0&0.0&0.112&0.042&0.336&0.51\cr 0.0&0.0&0.0&0.0&0.0&
+	0.016&0.662&0.322\cr 0.0&0.0&0.0&0.0&0.0&0.0&
+	0.712&0.288\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.89&0.11\cr 0.0
+	&0.0&0.0&0.0&0.0&0.0&0.9&0.1\cr 0.0&0.0&0.0&0.0&0.0&0.0&1.0&0.0\cr 
+	0.0&0.0&0.0&0.0&0.0&0.0&0.0&1.0\cr }$$
+$$P^4=\pmatrix{0.0&0.0&0.0&0.0&0.0448&0.0216&0.333&0.6006
+	\cr 0.0&0.0&0.0&0.0&0.0&0.0112&0.4634&0.5254\cr 0.0&0.0&0.0&0.0&0.0&
+	0.0&0.6764&0.3236\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.712&
+	0.288\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.89&0.11\cr 0.0&0.0&0.0&0.0&0.0&
+	0.0&0.9&0.1\cr 0.0&0.0&0.0&0.0&0.0&0.0&1.0&0.0\cr 0.0&0.0&0.0&0.0&
+	0.0&0.0&0.0&1.0\cr }$$
+$$P^5=\pmatrix{0.0&0.0&0.0&0.0&0.0&0.00448&0.38828&0.60724\cr 0.0&0.0&0.0
+	&0.0&0.0&0.0&0.47348&0.52652\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.6764&
+	0.3236\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.712&0.288\cr 0.0&
+	0.0&0.0&0.0&0.0&0.0&0.89&0.11\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.9&0.1\cr 
+	0.0&0.0&0.0&0.0&0.0&0.0&1.0&0.0\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.0&1.0
+	\cr }$$
+$$P^6=\pmatrix{0.0&0.0&0.0&0.0&0.0&0.0&0.392312&0.607688\cr 0.0&0.0&0.0&
+	0.0&0.0&0.0&0.47348&0.52652\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.6764&0.3236
+	\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.712&0.288\cr 0.0&0.0&0.0&
+	0.0&0.0&0.0&0.89&0.11\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.9&0.1\cr 0.0&0.0&
+	0.0&0.0&0.0&0.0&1.0&0.0\cr 0.0&0.0&0.0&0.0&0.0&0.0&0.0&1.0\cr }$$
+
+\esp
+
+Les effectifs des 6 années d'étude seront alors
+$$P0=\pmatrix{100&0&0&0&0&0&0&0\cr }$$
+$$P1=\pmatrix{0&40.0&30.0&0.0&0.0&0.0&0.0&30.0\cr }$$
+$$P2=\pmatrix{0.0&0.0&28.0&6.0&18.0&0.0&0.0&48.0\cr }$$
+$$P3=\pmatrix{0.0&0.0&0.0&5.6&21.6&1.8&14.4&56.6\cr }$$
+$$P4=\pmatrix{0.0&0.0&0.0&0.0&4.48&2.16&33.3&60.06\cr }$$
+$$P5=\pmatrix{0.0&0.0&0.0&0.0&0.0&0.448&38.828&60.724\cr }$$
+$$P6=\pmatrix{0.0&0.0&0.0&0.0&0.0&0.0&39.2312&60.7688\cr }$$
+et, naturellement, on ne doit considérer que 6 périodes :
+$$P7=\pmatrix{0.0&0.0&0.0&0.0&0.0&0.0&39.2312&60.7688\cr }$$
+Donc 
+\begin{itemize}
+	\item plus 14 étudiants seront diplômés au bout de 3 années d'études et plus de 56 étudiants auront abandonné.
+	\item plus de 33 étudiants seront diplômés au bout de 4 années d'études et 60 étudiants auront abandonné.
+	\item plus de 38 étudiants seront diplômés au bout de 5 années d'études et plus de 60 étudiants auront abandonné.
+	\item plus de 39 étudiants finiront diplômés au bout de 6 années d'études et plus de 60 étudiants auront abandonné.
+\end{itemize}
+
+\esp
+
+\subsubsection{Les principes bayésiens}
+
+\paragraph{Principe de la méthode bayésienne}
+
+La méthode bayésienne consiste à combiner l'information \textbf{a priori} (la connaissance initiale sur un paramètre) avec l'information issue des données observées pour obtenir une estimation \textbf{a posteriori} du paramètre d’intérêt.
+
+Le cœur de cette méthode repose sur le \textbf{théorème de Bayes} :
+\[
+P(\theta \mid D) = \frac{P(D \mid \theta) \cdot P(\theta)}{P(D)}
+\]
+où :
+\begin{itemize}
+    \item $P(\theta)$ est la loi \textbf{a priori} du paramètre $\theta$ ;
+    \item $P(D \mid \theta)$ est la \textbf{vraisemblance} des données $D$ sachant $\theta$ ;
+    \item $P(\theta \mid D)$ est la loi \textbf{a posteriori} de $\theta$ après observation des données ;
+    \item $P(D)$ est la constante de normalisation, appelée \textbf{vraisemblance marginale}.
+\end{itemize}
+
+\paragraph{Exemple quantifié}
+
+\subparagraph{Contexte}
+
+Un fabricant affirme que 90\,\% de ses ampoules sont bonnes. Pour vérifier cette affirmation, on teste un échantillon de 20 ampoules et l'on constate que 16 d’entre elles fonctionnent correctement.
+
+\subparagraph{Objectif} : estimer la vraie proportion $\theta$ d’ampoules bonnes à l’aide de la méthode bayésienne.
+
+\subparagraph{Modèle}
+
+On suppose que :
+\begin{itemize}
+    \item Le nombre d’ampoules bonnes suit une loi binomiale : $D \sim \hbox{Binomiale}(n=20, \theta)$ ;
+    \item L’a priori est une loi Beta : $\theta \sim \hbox{Beta}(\alpha=9, \beta=1)$, ce qui reflète une croyance initiale centrée autour de 0{,}9.
+\end{itemize}
+
+\esp
+
+\RED{\bf Mise à jour bayésienne}
+
+\esp
+
+La loi a posteriori est donnée par :
+\[
+\theta \mid D \sim \hbox{Beta}(\alpha + k, \beta + n - k)
+\]
+avec :
+\[
+\alpha = 9, \quad \beta = 1, \quad k = 16, \quad n = 20
+\]
+d'où :
+\[
+\theta \mid D \sim \hbox{Beta}(25, 5)
+\]
+
+
+\subparagraph{Estimation de $\theta$}
+
+L’estimation bayésienne par l’espérance de la loi a posteriori est donnée par :
+\[
+\mathbb{E}[\theta \mid D] = \frac{\alpha_{\hbox{post}}}{\alpha_{\hbox{post}} + \beta_{\hbox{post}}} = \frac{25}{30} = 0{,}833
+\]
+
+Ce résultat tient compte à la fois de notre croyance initiale (90\,\% d’ampoules bonnes) et des données observées (16 sur 20).
+
+
+
+
+
+\paragraph{Visualisation en Python}
+
+Le code suivant permet de visualiser la densité a priori et la densité a posteriori :
+
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import beta
+
+# Données observées
+n = 20
+k = 16
+
+# Paramètres a priori
+alpha_prior = 9
+beta_prior = 1
+
+# Mise à jour a posteriori
+alpha_post = alpha_prior + k
+beta_post = beta_prior + (n - k)
+
+# Domaine de theta
+theta = np.linspace(0, 1, 1000)
+
+# Tracé
+plt.figure(figsize=(10, 6))
+plt.plot(theta, beta.pdf(theta, alpha_prior, beta_prior), label='A priori : Beta(9, 1)')
+plt.plot(theta, beta.pdf(theta, alpha_post, beta_post), label='A posteriori : Beta(25, 5)', linewidth=2)
+plt.xlabel(r'$\theta$ (proportion d\'ampoules bonnes)')
+plt.ylabel('Densité de probabilité')
+plt.title('Estimation bayésienne de la proportion d’ampoules bonnes')
+plt.legend()
+plt.grid(True)
+plt.show()
+\end{verbatim}
+
+
+
+
+
+\clearpage
+
+\subsubsection{Le principe de Bayes}
+
+\esp
+
+\paragraph{La formule ``naïve" de Bayes}
+
+
+On s'intéresse à une probabilité conditionnelle, le lien entre les probabilités de deux événements, qui parle de leur interdépendance.
+
+Formellement, pour deux événements $A$ et $B$ dont on connaîtrait les probabilités, on pose
+\begin{equation}
+P[A \; \hbox{et}\; B]= P[A \; \cap\; B]= P[A]\times P[B\; / \; A] = P[B]\times P[A\; / \; B] \quad \Longrightarrow \quad  P[B\; / \; A] = {{P[A \; \hbox{et}\; B]}\over{P[A]}}
+\label{PB}
+\end{equation}
+la définition de la probabilité conditionnelle\footnote{Voir l'excellent libre, Scott Burger (2018) : {\it Machine Learning avec R} - O'Reilly editions, page 168 (avec une petite erreur).} ; d'où 
+\begin{equation}P[A\; / \; B] =  {{P[B]\times P[A\; / \; B]}\over{P[B]}}
+ \; \Longrightarrow \;{{ P[B\; / \; A]}\over{P[A\; / \; B]}} =  {{P[B]}\over{P[A]}}
+  \; \Longleftrightarrow \;{ P[B\; / \; A]} =  {{P[B]}\over{P[A]}}\times {P[A\; / \; B]}
+ \label{PB2}
+\end{equation}
+\begin{center}
+	\fbox{
+		\begin{picture}(360,130)
+		% on va de 0 à 440 horizontalement  (vers la droite)
+		% on va de 0 à 150 verticalement (vers le haut)
+		
+		\put(100,100){\shortstack{$A$}}
+		\put(180,70){\shortstack{$B$}}
+		\put(103,80){\shortstack{\RED{$\mathbf{P[A \; \hbox{et}\; B]}$}}}
+				\put(240,80){\shortstack{\RED{$\mathbf{P[B\; / \; A] = \DE{{P[A \; \hbox{et}\; B]}\over{P[A]}}}$}}}
+
+
+		%\put(90,130){\vector(1,0){50}}
+		\put(90,130){\line(1, 0){60}}
+		\put(150,130){\line(0, -1){90}}
+		\put(150,40){\line(-1, 0){60}}
+		\put(90,130){\line(0, -1){90}}
+		
+		\put(100,110){\line(1, 0){100}}
+		\put(200,110){\line(0, -1){60}}
+		\put(200,50){\line(-1, 0){100}}
+		\put(100,110){\line(0, -1){60}}
+
+		
+		\end{picture}
+		}
+	\end{center}
+	
+	Ainsi,
+	\begin{itemize}
+	
+	\item[+] si $\quad A\cap B =\emptyset\quad $ alors $\DE{P[B\; / \; A]  = {{P[A \; \hbox{et}\; B]}\over{P[A]}}= {{P[\emptyset]}\over{P[A]}}=0}$
+	
+	\item[+] si $\quad A\subset B\quad $ alors $\DE{P[B\; / \; A]  = {{P[A \; \hbox{et}\; B]}\over{P[A]}}= {{P[A]}\over{P[A]}}=1}$
+	
+	\item[+] si $\quad B\subset A \quad $ alors $\DE{P[B\; / \; A]  = {{P[A \; \hbox{et}\; B]}\over{P[A]}}= {{P[B]}\over{P[A]}}}$
+	
+		\item[+] si $\quad A\cap B \neq \emptyset\quad $ alors $\DE{P[B\; / \; A]  = {{P[A \; \hbox{et}\; B]}\over{P[A]}}}$ : le rapport de la surface de  $\DE{A\cap B}$ à celle de $A$. L'information sur $A$ affecte la probabilité de $B$.
+		
+		\item[+] si $\quad A\cap B \neq \emptyset\quad $ alors $\DE{P[A\; / \; B]  = {{P[A \; \hbox{et}\; B]}\over{P[B]}}}$ : le rapport de la surface de  $\DE{A\cap B}$ à celle de $B$.L'information sur $B$ affecte la probabilité de $A$.
+
+	\end{itemize}
+\esp
+
+
+
+\paragraph{L'application à l'estimation d'un paramètre}
+
+\esp
+
+On utilise l'information disponible $D$ a priori (sur données anciennes) relative à un paramètre $\theta$ avec celle issue de nouvelles données pour livrer une estimation a posteriori de celui-ci :
+\begin{equation}
+\RED{P[\theta \; / \; D]=  {{P[\theta]\times P[D\; / \; \theta]}\over {P[D]}} }
+\label{EB}
+\end{equation}
+
+$\bullet$ l'information {\bf a priori} intervenant sous la forme de la loi a priori $P[\theta]$ du paramètre $\theta$,
+
+$\bullet$ l'information {\bf a posteriori} intervenant sous la forme de $P[\theta\; / \; D]$,
+
+$\bullet$ $P[D\; / \; \theta]$ étant la {\bf vraisemblance des données $D$} sachant $\theta$,
+ 
+$\bullet$ $P[D]$ étant la {\bf constante de normalisation} (intervenant au dénominateur) appelée ``{\it vraisemblance marginale}".
+
+\esp
+
+\begin{Ex}\esp
+
+Un fabricant affirme que $90\%$ de ses ampoules sont bonnes : l'a priori est donc de $0.9$.
+
+Un échantillon $D$ de $20$ ampoules donne une proportion de \BLUE{$\DE{{k \over n}={16 \over 20} = 0.8}$} d'ampoules admissibles. 
+
+\esp
+
+\RED{\bf On veut estimer la probabilité $\theta$ qu'une ampoule soit bonne}.
+
+\esp
+
+$\bullet$ Le nombre $D=k$ de bonnes ampoules suit une loi binomiale : 
+\RED{$$
+P[D=k\ecc n=20] =  C_n^k \;  \theta^k\; (1-\theta)^{n-k}
+$$}
+
+\esp
+
+$\bullet$ L'information {\bf a priori} sur $\theta$ suit une loi Beta : \RED{$$\theta \sim B(\alpha=9\ecc \beta = 1)$$}
+
+\esp
+
+L'espérance est $\DE{E(\theta) ={\alpha\over{\alpha+\beta}}= {9\over 10}=0.9}$. Donc la croyance a priori est centrée sur $0.9$.
+
+\esp
+
+Avec $\alpha>2$ et $\beta=1$ le graphe de la loi est strictement convexe. 
+
+\esp
+
+La variance correspond à $\DE{V(\theta)={{\alpha\, \beta}\over{(\alpha+\beta)^2\; (\alpha+\beta+1)}}= {9\over {81 \times 10}}=0.0111...}$
+
+\esp
+
+Le skewness atteint $\DE{
+{{(\alpha-\beta)\, \sqrt{\alpha + \beta+1}}\over{(\alpha+\beta+2)\; \sqrt{\alpha\,\beta}}}
+= {9\over {81 \times 10}}=0.0111...}$
+
+\esp
+
+\esp
+
+$\bullet$ L'information {\bf a posteriori} sur $\theta$ conditionnelle à l'échantillon $D$  suit une loi Beta : 
+\RED{$$\theta \; /\; D\quad  \sim\quad  B(\alpha+k\ecc \beta + n - k) = B(9+16 =25\ecc 1 + 20 - 16=5)$$}
+
+\esp
+
+L'espérance est $\DE{E(\theta) ={\alpha\over{\alpha+\beta}}= {25\over 30}=0.833...}$. 
+
+\esp
+
+\RED{\bf Donc la croyance a posteriori est centrée sur $0.833$}.
+
+\esp
+
+La variance correspond à $\DE{V(\theta)={{\alpha\, \beta}\over{(\alpha+\beta)^2\; (\alpha+\beta+1)}}= {125\over {27900}}=0.0045...}$
+
+\esp
+
+Le skewness atteint $\DE{
+{{(\alpha-\beta)\, \sqrt{\alpha + \beta+1}}\over{(\alpha+\beta+2)\; \sqrt{\alpha\,\beta}}}
+= {5\over {1116}}=-0.989...}$
+
+\esp
+
+La kurtosis atteint $\DE{
+0.382...}$
+
+\esp
+
+La densité de la loi a posteriori de $\theta$ est donc \RED{$\DE{f_{\theta}(x) = 593775\; x^{24}\; (1-x) ^4 }$}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=10cm]{Beta1}
+	\caption[Beta]{Densité de la loi $Beta(25\ecc 5)$}
+	\label{fig:Beta1}
+	\end{figure}
+\end{Ex}
+
+
+\subsubsection{Prévisions classificatoire bayésienne naïve}
+
+\esp
+
+La prévisions classificatoire bayésienne naïve a déjà été présentée à la section (\ref{naive}), page \pageref{naive}.
+
+\esp
+
+L'objectif est de construire une classification automatique supervisée fondée sur les principes bayésiens. Nous considérons une variable cible $Y \in \{\hbox{succès}, \hbox{échec}, \hbox{redoublement}\}$, et 4 variables explicatives $X_1, X_2, X_3, X_4$.
+
+\paragraph{Principe de l'Analyse Bayésienne}
+
+L'objectif est de modéliser la probabilité conditionnelle $P(Y=y_k \mid X_1 = x_1, X_2 = x_2, X_3 = x_3, X_4 = x_4)$ pour chaque classe $y_k$.
+
+\paragraph{Théorème de Bayes}
+\[
+P(Y = y_k \mid \vec{X} = \vec{x}) = \frac{P(\vec{X} = \vec{x} \mid Y = y_k) P(Y = y_k)}{\sum\limits_{j=1}^{3} P(\vec{X} = \vec{x} \mid Y = y_j) P(Y = y_j)}
+\]
+
+\paragraph{Hypothèse Naïve de Bayes}
+On suppose l'indépendance conditionnelle des variables explicatives données la classe $Y$ :
+\[
+P(\vec{X} = \vec{x} \mid Y = y_k) = \prod_{i=1}^{4} P(X_i = x_i \mid Y = y_k)
+\]
+
+\paragraph{Paramétrisation et Estimation}
+\paragraph{Estimation des Probabilités A Priori}
+\[
+\hat{P}(Y = y_k) = \frac{\hbox{Nombre d'occurrences de } y_k}{N}
+\]
+
+\paragraph{Estimation des Probabilités Conditionnelles}
+Pour des variables catégorielles, on utilise :
+\[
+\hat{P}(X_i = x \mid Y = y_k) = \frac{\hbox{Nombre d'occurrences de } (X_i = x, Y = y_k) + \alpha}{\hbox{Nombre d'occurrences de } Y = y_k + \alpha \cdot |\mathcal{X}_i|}
+\]
+avec $\alpha > 0$ (lissage de Laplace).
+
+\paragraph{Lien entre Information A Priori et Données}
+Les probabilités a priori modélisent la connaissance initiale sur la répartition des classes. Les données d'entraînement permettent d'actualiser cette croyance via les fréquences observées, rendant l'approche bayésienne dynamique et adaptative.
+
+\paragraph{Programme Python Illustratif}
+
+\begin{verbatim}
+\begin{lstlisting}[language=Python]
+import pandas as pd
+from sklearn.naive_bayes import CategoricalNB
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+
+# Données simulées
+# Y: 0=succès, 1=échec, 2=redoublement
+# X_i : variables catégorielles (par exemple: niveaux de compétence, notes, etc.)
+data = pd.DataFrame({
+    'X1': [0, 1, 1, 0, 2, 2, 1, 0],
+    'X2': [1, 0, 2, 2, 1, 1, 0, 2],
+    'X3': [0, 2, 1, 2, 1, 0, 2, 1],
+    'X4': [1, 1, 0, 0, 2, 2, 0, 1],
+    'Y':  [0, 1, 2, 1, 0, 2, 2, 0]
+})
+
+X = data[['X1', 'X2', 'X3', 'X4']]
+y = data['Y']
+
+X_train, X_test, y_train, 
+y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+
+# Classifieur Bayésien naïf catégoriel
+model = CategoricalNB(alpha=1.0)
+model.fit(X_train, y_train)
+
+# Prédiction
+y_pred = model.predict(X_test)
+print(classification_report(y_test, y_pred))
+\end{lstlisting}
+\end{verbatim}
+
+\paragraph{Conclusion}
+
+Cette méthode permet de classifier des observations dans un cadre supervisé, en intégrant à la fois l'information a priori et les données observées. L'approche bayésienne donne une interprétation probabiliste utile dans les contextes incertains et avec peu de données.
+
+
+
+\subsubsection{Prévisions classificatoire bayésienne markovienne}
+
+\esp
+
+\paragraph{Fondements mathématiques}
+L'approche bayésienne-markovienne consiste à modéliser les dépendances séquentielles ou contextuelles entre variables. Ici, nous considérons que les variables explicatives $X_1, X_2, X_3, X_4$ suivent une chaîne de Markov conditionnellement à la classe $Y$ :
+
+\[
+P(X_1, X_2, X_3, X_4 \mid Y = y_k) 
+= 
+P(X_1 \mid Y = y_k) 
+P(X_2 \mid X_1, Y = y_k) 
+P(X_3 \mid X_2, Y = y_k) 
+P(X_4 \mid X_3, Y = y_k)
+\]
+
+Ce modèle assouplit l'hypothèse d'indépendance complète du bayésien naïf et introduit une dépendance en chaîne entre les variables, modélisée par une structure markovienne.
+
+\paragraph{Intégration bayésienne}
+La probabilité a posteriori s’écrit comme :
+\[
+P(Y = y_k \mid \vec{X} = \vec{x}) \propto P(Y = y_k) \cdot P(x_1 \mid y_k) P(x_2 \mid x_1, y_k) P(x_3 \mid x_2, y_k) P(x_4 \mid x_3, y_k)
+\]
+
+Chaque conditionnelle est estimée via un comptage sur les paires ou triplets $(X_i, X_{i-1}, Y)$ dans les données d’entraînement, avec lissage :
+\[
+\hat{P}(X_i = x \mid X_{i-1} = x', Y = y_k) = \frac{n_{x,x',y_k} + \alpha}{n_{x',y_k} + \alpha \cdot |\mathcal{X}_i|}
+\]
+
+\paragraph{Programme Python : Bayésien-Markovien}
+
+\begin{verbatim}
+\begin{lstlisting}[language=Python]
+import pandas as pd
+from collections import defaultdict
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+
+# Données simulées
+# Même structure que précédemment
+
+data = pd.DataFrame({
+    'X1': [0, 1, 1, 0, 2, 2, 1, 0],
+    'X2': [1, 0, 2, 2, 1, 1, 0, 2],
+    'X3': [0, 2, 1, 2, 1, 0, 2, 1],
+    'X4': [1, 1, 0, 0, 2, 2, 0, 1],
+    'Y':  [0, 1, 2, 1, 0, 2, 2, 0]
+})
+
+X = data[['X1', 'X2', 'X3', 'X4']]
+y = data['Y']
+
+X_train, X_test, y_train, y_test = 
+train_test_split(X, y, test_size=0.25, random_state=42)
+
+# Estimation des probabilités conditionnelles markoviennes
+alpha = 1
+counts = defaultdict(int)
+totals = defaultdict(int)
+p_y = y_train.value_counts(normalize=True).to_dict()
+
+for idx, row in X_train.iterrows():
+    label = y_train.loc[idx]
+    counts[(row['X1'], label)] += 1
+    totals[(label, 'X1')] += 1
+    counts[(row['X2'], row['X1'], label)] += 1
+    totals[(row['X1'], label, 'X2')] += 1
+    counts[(row['X3'], row['X2'], label)] += 1
+    totals[(row['X2'], label, 'X3')] += 1
+    counts[(row['X4'], row['X3'], label)] += 1
+    totals[(row['X3'], label, 'X4')] += 1
+
+labels = sorted(y_train.unique())
+
+# Prédiction
+preds = []
+for _, row in X_test.iterrows():
+    scores = {}
+    for y_val in labels:
+        prob = p_y[y_val]
+        prob *= (counts[(row['X1'], y_val)] + alpha) 
+        / (totals[(y_val, 'X1')] + alpha * 3)
+        prob *= (counts[(row['X2'], row['X1'], y_val)] + alpha) 
+        / (totals[(row['X1'], y_val, 'X2')] + alpha * 3)
+        prob *= (counts[(row['X3'], row['X2'], y_val)] + alpha) 
+        / (totals[(row['X2'], y_val, 'X3')] + alpha * 3)
+        prob *= (counts[(row['X4'], row['X3'], y_val)] + alpha) 
+        / (totals[(row['X3'], y_val, 'X4')] + alpha * 3)
+        scores[y_val] = prob
+    preds.append(max(scores, key=scores.get))
+
+print(classification_report(y_test, preds))
+\end{lstlisting}
+\end{verbatim}
+
+\paragraph{Comparaison avec le bayésien naïf}
+\begin{itemize}
+    \item Le modèle bayésien naïf suppose l'indépendance conditionnelle
+    entre les $X_i$ donnés $Y$. Il est donc plus simple mais potentiellement moins précis.
+    \item Le modèle Bayésien-Markovien introduit une dépendance
+    entre les $X_i$ (en chaîne) conditionnellement à $Y$,
+    capturant davantage de structure dans les données.
+    \item Ce raffinement nécessite plus de mémoire (compte des paires/triplets)
+    et peut surajuster si le jeu de données est trop petit.
+\end{itemize}
+
+\paragraph{Conclusion}
+
+Le modèle bayésien-markovien généralise le bayésien naïf en tenant compte de dépendances conditionnelles entre les variables explicatives. Il s’avère pertinent lorsque ces dépendances sont significatives et améliore souvent la qualité de classification dans des contextes structurés.
+
+
+\end{document}
+
+
+
+

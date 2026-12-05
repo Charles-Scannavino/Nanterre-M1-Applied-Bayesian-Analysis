@@ -1,0 +1,39 @@
+# System and IDE
+.DS_Store
+._*
+Thumbs.db
+__MACOSX/
+.idea/
+.vscode/
+# Python / Jupyter / R
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+.env
+.env.*
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.idx
+*.ind
+*.ilg
+*.synctex*
+*.bbl
+*.blg
+# Temporary / compressed archives
+*.tmp
+*.bak
+~$*
+*.zip
+*.gz
+# Historical raw NoSQL export, over normal GitHub size limit
+/Data/fr-esr-atlas_regional-effectifs-d-etudiants-inscrits.json

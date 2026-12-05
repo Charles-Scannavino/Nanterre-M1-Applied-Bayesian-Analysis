@@ -1,0 +1,103 @@
+---
+title: "Scannavino_Charles_40004403_Housing_SIRUS"
+author: "Charles Scannavino"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r Chargement des librairies}
+# Installer SIRUS si ce n'est pas fait
+if (!requireNamespace("sirus", quietly = TRUE)) {
+  install.packages("sirus")
+}
+
+# Installer les autres bibliothèques nécessaires
+if (!requireNamespace("caTools", quietly = TRUE)) {
+  install.packages("caTools")
+}
+if (!requireNamespace("ggplot2", quietly = TRUE)) {
+  install.packages("ggplot2")
+}
+if (!requireNamespace("plotROC", quietly = TRUE)) {
+  install.packages("plotROC")
+}
+
+# Charger les packages
+library(sirus)
+library(caTools)
+library(ggplot2)
+library(plotROC)
+
+```
+
+```{r Chargement des données}
+chemin <- "/Users/charles/Desktop/Nanterre/2024-2025/s2/Analyse_Bayesienne/projet/Projet_California_housing_prices/Data/"
+fichier_housing <- "housing.csv"
+
+# 1. Chargement des données
+housing_data <- read.csv(paste0(chemin, fichier_housing))
+
+# 2. Création de la cible binaire (après chargement)
+median_value <- median(housing_data$median_house_value, na.rm = TRUE)
+housing_data$Target_bin <- ifelse(housing_data$median_house_value > median_value, 1, 0)
+
+# 3. Vérification de l’équilibre
+table(housing_data$Target_bin)
+```
+
+```{r Nettoyage et transformation }
+housing_data <- na.omit(housing_data)
+housing_data$ocean_proximity <- as.integer(as.factor(housing_data$ocean_proximity))
+
+```
+
+```{r Séparation des données}
+set.seed(42)
+split <- sample.split(housing_data$Target_bin, SplitRatio = 0.7)
+housing_train <- subset(housing_data, split == TRUE)
+housing_test <- subset(housing_data, split == FALSE)
+
+# Variables explicatives sans la cible ni la variable à prédire
+features <- setdiff(names(housing_data), c("Target_bin", "median_house_value"))
+
+```
+
+
+
+```{r Entraînement du modèle SIRUS }
+fit_sirus <- sirus.fit(data = housing_train[, features], y = housing_train$Target_bin)
+
+# Affichage des règles
+for (i in seq_along(fit_sirus$rules)) {
+  cat(sprintf("Règle %d : %s\n", i, fit_sirus$rules[[i]]))
+}
+
+```
+
+### Prédictions et évaluation du modèle
+
+```{r Evaluation}
+predictions <- sirus.predict(fit_sirus, housing_test[, features])
+pred_classes <- ifelse(predictions >= 0.5, 1, 0)
+
+accuracy <- mean(pred_classes == housing_test$Target_bin)
+cat("\n Précision du modèle SIRUS :", round(accuracy * 100, 2), "%\n")
+
+mat_conf <- table(Actuel = housing_test$Target_bin, Prédit = pred_classes)
+print(mat_conf)
+
+```
+
+> Analyse réalisée sur le dataset `housing.csv` avec la méthode SIRUS. Cette méthode met en avant des règles décision simples et interprétables, adaptées à une logique de classification binaire (logement cher ou non).
